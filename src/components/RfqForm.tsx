@@ -41,15 +41,15 @@ export function RfqForm({ locale }: { locale: Locale }) {
     `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(buildText())}`;
 
   const inputCls =
-    "w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink-950 placeholder:text-body/50 focus:border-navy-700";
-  const labelCls = "mb-1.5 block text-sm font-medium text-ink-900";
+    "w-full rounded-lg border border-edge bg-void/70 px-3.5 py-2.5 text-sm text-bright placeholder:text-dim/50 focus:border-brand-400";
+  const labelCls = "mb-1.5 block text-sm font-medium text-bright";
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border border-line bg-white p-6 shadow-card sm:p-8">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-edge bg-panel p-6 shadow-card sm:p-8">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="rfq-name" className={labelCls}>
-            {f.name} <span aria-hidden="true" className="text-accent-600">*</span>
+            {f.name} <span aria-hidden="true" className="text-ember-300">*</span>
           </label>
           <input id="rfq-name" required value={fields.name} onChange={set("name")} className={inputCls} autoComplete="name" />
         </div>
@@ -59,7 +59,7 @@ export function RfqForm({ locale }: { locale: Locale }) {
         </div>
         <div>
           <label htmlFor="rfq-email" className={labelCls}>
-            {f.email} <span aria-hidden="true" className="text-accent-600">*</span>
+            {f.email} <span aria-hidden="true" className="text-ember-300">*</span>
           </label>
           <input id="rfq-email" type="email" required value={fields.email} onChange={set("email")} className={inputCls} autoComplete="email" />
         </div>
@@ -80,17 +80,17 @@ export function RfqForm({ locale }: { locale: Locale }) {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="rfq-message" className={labelCls}>
-            {f.message} <span aria-hidden="true" className="text-accent-600">*</span>
+            {f.message} <span aria-hidden="true" className="text-ember-300">*</span>
           </label>
           <textarea id="rfq-message" required rows={5} value={fields.message} onChange={set("message")} className={inputCls} />
-          <p className="mt-1.5 text-xs text-body/80">{f.messageHint}</p>
+          <p className="mt-1.5 text-xs text-dim/80">{f.messageHint}</p>
         </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-accent-600 px-6 py-3 font-(family-name:--font-display) text-sm font-semibold text-white transition-colors hover:bg-accent-700"
+          className="btn-grad inline-flex cursor-pointer items-center gap-2 rounded-lg px-6 py-3 font-(family-name:--font-display) text-sm font-semibold"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           {f.submit}
@@ -99,13 +99,13 @@ export function RfqForm({ locale }: { locale: Locale }) {
           href={whatsappHref()}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg border border-line px-6 py-3 font-(family-name:--font-display) text-sm font-medium text-ink-900 transition-colors hover:border-navy-700 hover:text-navy-700"
+          className="inline-flex items-center gap-2 rounded-lg border border-edge px-6 py-3 font-(family-name:--font-display) text-sm font-medium text-bright transition-colors hover:border-brand-300 hover:bg-white/5"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           {f.whatsappCta}
         </a>
       </div>
-      <p className="mt-3 max-w-[65ch] text-xs leading-relaxed text-body/80">{f.note}</p>
+      <p className="mt-3 max-w-[65ch] text-xs leading-relaxed text-dim/80">{f.note}</p>
     </form>
   );
 }

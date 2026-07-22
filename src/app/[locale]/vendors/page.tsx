@@ -37,10 +37,10 @@ export default async function VendorsPage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-accent-500 uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.vendors}
             </p>
             <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -51,20 +51,20 @@ export default async function VendorsPage({
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <StaggerGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" each={0.05}>
             {vendors.map((vendor) => (
               <StaggerItem key={vendor.name} className="h-full">
-                <div className="h-full rounded-xl border border-line bg-white p-6 shadow-card">
-                  <p className="font-(family-name:--font-display) text-xl font-semibold text-ink-900">{vendor.name}</p>
-                  <p className="mt-1.5 text-sm text-body">{vendor.field[locale]}</p>
+                <div className="h-full rounded-xl border border-edge bg-panel p-6 shadow-card">
+                  <p className="font-(family-name:--font-display) text-xl font-semibold text-bright">{vendor.name}</p>
+                  <p className="mt-1.5 text-sm text-dim">{vendor.field[locale]}</p>
                 </div>
               </StaggerItem>
             ))}
           </StaggerGroup>
           <Reveal delay={0.1}>
-            <p className="mt-10 max-w-2xl text-sm leading-relaxed text-body/80">{s.vendorsPage.note}</p>
+            <p className="mt-10 max-w-2xl text-sm leading-relaxed text-dim/80">{s.vendorsPage.note}</p>
           </Reveal>
         </div>
       </section>

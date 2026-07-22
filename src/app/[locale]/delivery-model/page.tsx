@@ -39,10 +39,10 @@ export default async function DeliveryModelPage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-accent-500 uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.deliveryModel}
             </p>
             <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -53,23 +53,23 @@ export default async function DeliveryModelPage({
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="bg-void">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <DeliveryRail steps={steps} />
         </div>
       </section>
 
-      <section className="border-t border-line bg-white">
+      <section className="border-t border-edge bg-panel">
         <div className="mx-auto max-w-4xl space-y-6 px-6 py-16">
           {steps.map((step, i) => (
             <Reveal key={step.name} delay={i * 0.05}>
-              <div className="flex gap-5 rounded-xl border border-line bg-paper p-6">
+              <div className="flex gap-5 rounded-xl border border-edge bg-void p-6">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink-900 font-(family-name:--font-display) text-sm font-semibold text-white">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h2 className="font-(family-name:--font-display) text-xl font-semibold text-ink-900">{step.name}</h2>
-                  <p className="mt-1.5 max-w-[65ch] leading-relaxed text-body">{step.desc}</p>
+                  <h2 className="font-(family-name:--font-display) text-xl font-semibold text-bright">{step.name}</h2>
+                  <p className="mt-1.5 max-w-[65ch] leading-relaxed text-dim">{step.desc}</p>
                 </div>
               </div>
             </Reveal>

@@ -116,25 +116,25 @@ export default async function PrivacyPage({
   const c = content[locale];
 
   return (
-    <section className="bg-paper">
+    <section className="bg-void">
       <div className="mx-auto max-w-3xl px-6 py-16">
-        <h1 className="font-(family-name:--font-display) text-4xl font-semibold text-ink-900">
+        <h1 className="font-(family-name:--font-display) text-4xl font-semibold text-bright">
           {ui[locale].privacyPage.title}
         </h1>
-        <p className="mt-3 text-sm text-body">{c.updated}</p>
+        <p className="mt-3 text-sm text-dim">{c.updated}</p>
         <div className="mt-10 space-y-8">
           {c.sections.map((section) => (
             <div key={section.h}>
-              <h2 className="font-(family-name:--font-display) text-xl font-semibold text-ink-900">{section.h}</h2>
+              <h2 className="font-(family-name:--font-display) text-xl font-semibold text-bright">{section.h}</h2>
               {section.p.map((para) => (
-                <p key={para.slice(0, 24)} className="mt-3 max-w-[70ch] leading-relaxed text-body">
+                <p key={para.slice(0, 24)} className="mt-3 max-w-[70ch] leading-relaxed text-dim">
                   {para}
                 </p>
               ))}
             </div>
           ))}
         </div>
-        <p className="mt-12 border-t border-line pt-6 text-sm text-body">
+        <p className="mt-12 border-t border-edge pt-6 text-sm text-dim">
           {company.legalName} · {company.address} · {company.emails.info}
         </p>
       </div>

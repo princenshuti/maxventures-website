@@ -20,39 +20,50 @@ export default async function OgImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0f1b33",
+          background: "#070b18",
           padding: 72,
-          color: "#f8fafc",
+          color: "#eef3ff",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="64" height="64" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="12" fill="rgba(248,250,252,0.08)" />
+          <svg width="88" height="54" viewBox="0 0 104 64">
+            <rect x="2" y="14" width="5" height="5" fill="#2f6bf0" />
+            <rect x="10" y="6" width="4" height="4" fill="#f97316" />
+            <rect x="12" y="24" width="6" height="6" fill="#2f6bf0" opacity="0.6" />
+            <rect x="5" y="36" width="4" height="4" fill="#2f6bf0" opacity="0.7" />
+            <rect x="14" y="44" width="5" height="5" fill="#f97316" opacity="0.8" />
             <path
-              d="M14 46V20l10 14 8-14 8 14 10-14v26"
+              d="M33 32 C33 17 59 17 65 32 C71 47 97 47 97 32 C97 17 71 17 65 32 C59 47 33 47 33 32 Z"
               fill="none"
-              stroke="#f8fafc"
-              strokeWidth="5"
+              stroke="#8b5cf6"
+              strokeWidth="8.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="50" cy="46" r="4" fill="#d97706" />
           </svg>
-          <div style={{ fontSize: 40, fontWeight: 700 }}>Maxventures</div>
+          <div style={{ fontSize: 42, fontWeight: 700, letterSpacing: -1 }}>MAXVENTURES</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 58, fontWeight: 700, lineHeight: 1.15, maxWidth: 980 }}>
+          <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.15, maxWidth: 980 }}>
             {fr
               ? "Conçu pour les institutions qui ne peuvent pas se permettre d'interruption."
               : "Built for institutions that cannot afford downtime."}
           </div>
-          <div style={{ fontSize: 28, color: "rgba(248,250,252,0.72)" }}>
+          <div style={{ fontSize: 27, color: "#9fadd0" }}>
             {fr
               ? "IT · Cybersécurité · CCTV · Audiovisuel · Climatisation · MEP — Kigali, Rwanda"
               : "IT · Cybersecurity · CCTV · Audio-Visual · HVAC · MEP — Kigali, Rwanda"}
           </div>
-          <div style={{ display: "flex", width: 220, height: 8, background: "#d97706", borderRadius: 4 }} />
+          <div
+            style={{
+              display: "flex",
+              width: 280,
+              height: 8,
+              borderRadius: 4,
+              background: "linear-gradient(90deg, #2f6bf0, #8b5cf6, #f97316)",
+            }}
+          />
         </div>
       </div>
     ),

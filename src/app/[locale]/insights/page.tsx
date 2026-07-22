@@ -37,7 +37,7 @@ export default async function InsightsPage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
             <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -48,27 +48,27 @@ export default async function InsightsPage({
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {articles.map((article) => (
               <StaggerItem key={article.slug} className="h-full">
                 <Link
                   href={`/${locale}/insights/${article.slug}`}
-                  className="flex h-full flex-col rounded-xl border border-line bg-white p-6 shadow-card transition-shadow duration-200 hover:shadow-card-lg"
+                  className="flex h-full flex-col rounded-xl border border-edge bg-panel p-6 shadow-card transition-shadow duration-200 hover:shadow-card-lg"
                 >
-                  <time dateTime={article.date} className="text-xs font-medium tracking-wide text-body uppercase">
+                  <time dateTime={article.date} className="text-xs font-medium tracking-wide text-dim uppercase">
                     {new Date(article.date).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
                       day: "numeric",
                       month: "long",
                       year: "numeric",
                     })}
                   </time>
-                  <h2 className="mt-3 font-(family-name:--font-display) text-lg leading-snug font-semibold text-ink-900">
+                  <h2 className="mt-3 font-(family-name:--font-display) text-lg leading-snug font-semibold text-bright">
                     {article[locale].title}
                   </h2>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-body">{article[locale].excerpt}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-(family-name:--font-display) text-sm font-semibold text-navy-700">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-dim">{article[locale].excerpt}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-(family-name:--font-display) text-sm font-semibold text-brand-300">
                     {s.insightsSection.readMore}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>

@@ -38,7 +38,7 @@ function renderBody(body: string) {
     const trimmed = block.trim();
     if (trimmed.startsWith("## ")) {
       return (
-        <h2 key={i} className="mt-10 font-(family-name:--font-display) text-2xl font-semibold text-ink-900">
+        <h2 key={i} className="mt-10 font-(family-name:--font-display) text-2xl font-semibold text-bright">
           {trimmed.slice(3)}
         </h2>
       );
@@ -46,13 +46,13 @@ function renderBody(body: string) {
     if (trimmed.startsWith("- ")) {
       const items = trimmed.split("\n").map((line) => line.replace(/^- /, ""));
       return (
-        <ul key={i} className="mt-4 list-disc space-y-2.5 pl-6 text-body">
+        <ul key={i} className="mt-4 list-disc space-y-2.5 pl-6 text-dim">
           {items.map((item) => {
             const dashIdx = item.indexOf(" — ");
             if (dashIdx > 0 && dashIdx < 60) {
               return (
                 <li key={item.slice(0, 40)} className="leading-relaxed">
-                  <strong className="font-semibold text-ink-900">{item.slice(0, dashIdx)}</strong>
+                  <strong className="font-semibold text-bright">{item.slice(0, dashIdx)}</strong>
                   {item.slice(dashIdx)}
                 </li>
               );
@@ -67,7 +67,7 @@ function renderBody(body: string) {
       );
     }
     return (
-      <p key={i} className="mt-4 leading-relaxed text-body">
+      <p key={i} className="mt-4 leading-relaxed text-dim">
         {trimmed}
       </p>
     );
@@ -89,24 +89,24 @@ export default async function ArticlePage({
 
   return (
     <>
-      <article className="bg-paper">
+      <article className="bg-void">
         <div className="mx-auto max-w-3xl px-6 py-16">
           <Reveal>
             <Link
               href={`/${locale}/insights`}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-700 transition-colors hover:text-ink-900"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-300 transition-colors hover:text-bright"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {s.insightsSection.backToInsights}
             </Link>
-            <time dateTime={article.date} className="mt-8 block text-xs font-medium tracking-wide text-body uppercase">
+            <time dateTime={article.date} className="mt-8 block text-xs font-medium tracking-wide text-dim uppercase">
               {new Date(article.date).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
                 day: "numeric",
                 month: "long",
                 year: "numeric",
               })}
             </time>
-            <h1 className="mt-3 font-(family-name:--font-display) text-3xl leading-tight font-semibold text-ink-900 sm:text-4xl">
+            <h1 className="mt-3 font-(family-name:--font-display) text-3xl leading-tight font-semibold text-bright sm:text-4xl">
               {copy.title}
             </h1>
           </Reveal>

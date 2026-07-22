@@ -48,10 +48,10 @@ export default async function AboutPage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-accent-500 uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.about}
             </p>
             <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -62,30 +62,30 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="bg-void">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-xl border border-line bg-white p-7 shadow-card">
-              <h2 className="font-(family-name:--font-display) text-lg font-semibold text-navy-700">
+            <div className="h-full rounded-xl border border-edge bg-panel p-7 shadow-card">
+              <h2 className="font-(family-name:--font-display) text-lg font-semibold text-brand-300">
                 {s.aboutPage.visionTitle}
               </h2>
-              <p className="mt-3 leading-relaxed text-body">{s.aboutPage.vision}</p>
-              <h2 className="mt-8 font-(family-name:--font-display) text-lg font-semibold text-navy-700">
+              <p className="mt-3 leading-relaxed text-dim">{s.aboutPage.vision}</p>
+              <h2 className="mt-8 font-(family-name:--font-display) text-lg font-semibold text-brand-300">
                 {s.aboutPage.missionTitle}
               </h2>
-              <p className="mt-3 leading-relaxed text-body">{s.aboutPage.mission}</p>
+              <p className="mt-3 leading-relaxed text-dim">{s.aboutPage.mission}</p>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="h-full rounded-xl border border-line bg-white p-7 shadow-card">
-              <h2 className="font-(family-name:--font-display) text-lg font-semibold text-navy-700">
+            <div className="h-full rounded-xl border border-edge bg-panel p-7 shadow-card">
+              <h2 className="font-(family-name:--font-display) text-lg font-semibold text-brand-300">
                 {s.aboutPage.identityTitle}
               </h2>
-              <dl className="mt-4 divide-y divide-line">
+              <dl className="mt-4 divide-y divide-edge">
                 {identity.map((row) => (
                   <div key={row.k} className="grid grid-cols-3 gap-3 py-3">
-                    <dt className="text-sm font-medium text-body">{row.k}</dt>
-                    <dd className="col-span-2 text-sm text-ink-900">{row.v}</dd>
+                    <dt className="text-sm font-medium text-dim">{row.k}</dt>
+                    <dd className="col-span-2 text-sm text-bright">{row.v}</dd>
                   </div>
                 ))}
               </dl>
@@ -94,21 +94,21 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="border-t border-line bg-white">
+      <section className="border-t border-edge bg-panel">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <Reveal>
-            <h2 className="font-(family-name:--font-display) text-3xl font-semibold text-ink-900">
+            <h2 className="font-(family-name:--font-display) text-3xl font-semibold text-bright">
               {s.aboutPage.futureTitle}
             </h2>
           </Reveal>
           <StaggerGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {futureDirections.map((direction) => (
               <StaggerItem key={direction.en.title} className="h-full">
-                <div className="h-full rounded-xl border border-line bg-paper p-6">
-                  <h3 className="font-(family-name:--font-display) font-semibold text-ink-900">
+                <div className="h-full rounded-xl border border-edge bg-void p-6">
+                  <h3 className="font-(family-name:--font-display) font-semibold text-bright">
                     {direction[locale].title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-body">{direction[locale].desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-dim">{direction[locale].desc}</p>
                 </div>
               </StaggerItem>
             ))}

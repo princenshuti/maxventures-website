@@ -49,7 +49,7 @@ export default async function ServicePage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
             <nav aria-label="Breadcrumb" className="text-sm text-white/60">
@@ -74,11 +74,11 @@ export default async function ServicePage({
           </Reveal>
           <Reveal delay={0.08}>
             <div className="mt-8 flex items-start gap-5">
-              <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent-500 sm:flex">
+              <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/10 text-ember-300 sm:flex">
                 <ServiceIcon name={service.icon} className="h-7 w-7" />
               </span>
               <div>
-                <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-accent-500 uppercase">
+                <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
                   {s.engines[service.engine]}
                 </p>
                 <h1 className="mt-2 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -92,7 +92,7 @@ export default async function ServicePage({
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href={`/${locale}/contact`}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent-500 px-6 py-3 font-(family-name:--font-display) font-semibold text-ink-950 transition-colors hover:bg-accent-100"
+                className="inline-flex items-center gap-2 rounded-lg btn-grad px-6 py-3 font-(family-name:--font-display) font-semibold text-white transition-colors hover:brightness-110"
               >
                 {s.nav.requestQuote}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -113,20 +113,20 @@ export default async function ServicePage({
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="bg-void">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-16 lg:grid-cols-5">
           <div className="lg:col-span-3">
             <Reveal>
-              <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-ink-900">
+              <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-bright">
                 {s.servicePage.deliverables}
               </h2>
             </Reveal>
             <StaggerGroup className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {copy.bullets.map((bullet) => (
                 <StaggerItem key={bullet}>
-                  <div className="flex h-full gap-3 rounded-lg border border-line bg-white p-4 shadow-card">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-navy-700" aria-hidden="true" />
-                    <p className="text-sm leading-relaxed text-ink-800">{bullet}</p>
+                  <div className="flex h-full gap-3 rounded-lg border border-edge bg-panel p-4 shadow-card">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-bright">{bullet}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -134,7 +134,7 @@ export default async function ServicePage({
             <Reveal delay={0.1}>
               <div className="mt-10 space-y-5">
                 {copy.paragraphs.map((para) => (
-                  <p key={para.slice(0, 32)} className="max-w-[70ch] leading-relaxed text-body">
+                  <p key={para.slice(0, 32)} className="max-w-[70ch] leading-relaxed text-dim">
                     {para}
                   </p>
                 ))}
@@ -144,8 +144,8 @@ export default async function ServicePage({
 
           <aside className="lg:col-span-2">
             <Reveal delay={0.15}>
-              <div className="rounded-xl border border-line bg-white p-6 shadow-card">
-                <h2 className="font-(family-name:--font-display) text-base font-semibold text-ink-900">
+              <div className="rounded-xl border border-edge bg-panel p-6 shadow-card">
+                <h2 className="font-(family-name:--font-display) text-base font-semibold text-bright">
                   {s.servicePage.related}
                 </h2>
                 <ul className="mt-4 space-y-1">
@@ -153,12 +153,12 @@ export default async function ServicePage({
                     <li key={svc.slug}>
                       <Link
                         href={`/${locale}/services/${svc.slug}`}
-                        className="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-mist"
+                        className="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-panel2"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-navy-100 text-navy-700">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-brand-500/15 text-brand-300">
                           <ServiceIcon name={svc.icon} className="h-4 w-4" />
                         </span>
-                        <span className="text-sm font-medium text-ink-900 group-hover:text-navy-700">
+                        <span className="text-sm font-medium text-bright group-hover:text-brand-300">
                           {svc[locale].name}
                         </span>
                       </Link>
@@ -171,10 +171,10 @@ export default async function ServicePage({
         </div>
       </section>
 
-      <section className="border-t border-line bg-white">
+      <section className="border-t border-edge bg-panel">
         <div className="mx-auto max-w-4xl px-6 py-16">
           <Reveal>
-            <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-ink-900">
+            <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-bright">
               {s.servicePage.faqTitle}
             </h2>
           </Reveal>

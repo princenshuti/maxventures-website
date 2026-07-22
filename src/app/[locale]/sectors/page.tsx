@@ -41,10 +41,10 @@ export default async function SectorsPage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-accent-500 uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.sectors}
             </p>
             <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -55,18 +55,18 @@ export default async function SectorsPage({
         </div>
       </section>
 
-      <section className="bg-paper">
+      <section className="bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <StaggerGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {sectors.map((sector, i) => {
               const Icon = sectorIcons[i % sectorIcons.length];
               return (
                 <StaggerItem key={sector.en} className="h-full">
-                  <div className="flex h-full items-center gap-4 rounded-xl border border-line bg-white p-6 shadow-card">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy-100 text-navy-700">
+                  <div className="flex h-full items-center gap-4 rounded-xl border border-edge bg-panel p-6 shadow-card">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                       <Icon className="h-5.5 w-5.5" aria-hidden="true" />
                     </span>
-                    <p className="font-(family-name:--font-display) font-semibold text-ink-900">{sector[locale]}</p>
+                    <p className="font-(family-name:--font-display) font-semibold text-bright">{sector[locale]}</p>
                   </div>
                 </StaggerItem>
               );
@@ -74,14 +74,14 @@ export default async function SectorsPage({
           </StaggerGroup>
 
           <Reveal delay={0.1}>
-            <div className="mt-12 rounded-xl border border-navy-100 bg-white p-8 shadow-card">
-              <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-ink-900">
+            <div className="mt-12 rounded-xl border border-edge bg-panel p-8 shadow-card">
+              <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-bright">
                 {s.sectorsPage.referencesTitle}
               </h2>
-              <p className="mt-3 max-w-[75ch] leading-relaxed text-body">{s.sectorsPage.referencesBody}</p>
+              <p className="mt-3 max-w-[75ch] leading-relaxed text-dim">{s.sectorsPage.referencesBody}</p>
               <Link
                 href={`/${locale}/contact`}
-                className="mt-6 inline-flex rounded-lg bg-ink-900 px-5 py-2.5 font-(family-name:--font-display) text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+                className="mt-6 inline-flex rounded-lg btn-grad px-5 py-2.5 font-(family-name:--font-display) text-sm font-semibold text-white transition-colors hover:brightness-110"
               >
                 {s.sectorsPage.requestReferences}
               </Link>

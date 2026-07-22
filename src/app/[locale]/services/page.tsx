@@ -41,7 +41,7 @@ export default async function ServicesPage({
 
   return (
     <>
-      <section className="grid-texture bg-ink-950">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
             <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
@@ -53,29 +53,29 @@ export default async function ServicesPage({
       </section>
 
       {engines.map((engine, i) => (
-        <section key={engine} className={i % 2 === 0 ? "bg-paper" : "bg-white"}>
+        <section key={engine} className={i % 2 === 0 ? "bg-void" : "bg-panel"}>
           <div className="mx-auto max-w-6xl px-6 py-16">
             <Reveal>
-              <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-navy-700 sm:text-3xl">
+              <h2 className="font-(family-name:--font-display) text-2xl font-semibold text-brand-300 sm:text-3xl">
                 {s.engines[engine]}
               </h2>
-              <p className="mt-3 max-w-2xl leading-relaxed text-body">{s.engineLeads[engine]}</p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-dim">{s.engineLeads[engine]}</p>
             </Reveal>
             <StaggerGroup className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {servicesByEngine(engine).map((svc) => (
                 <StaggerItem key={svc.slug} className="h-full">
                   <Link
                     href={`/${locale}/services/${svc.slug}`}
-                    className="flex h-full flex-col rounded-xl border border-line bg-white p-6 shadow-card transition-shadow duration-200 hover:shadow-card-lg"
+                    className="flex h-full flex-col rounded-xl border border-edge bg-panel p-6 shadow-card transition-shadow duration-200 hover:shadow-card-lg"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-100 text-navy-700">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-500/15 text-brand-300">
                       <ServiceIcon name={svc.icon} className="h-5.5 w-5.5" />
                     </span>
-                    <h3 className="mt-4 font-(family-name:--font-display) text-lg font-semibold text-ink-900">
+                    <h3 className="mt-4 font-(family-name:--font-display) text-lg font-semibold text-bright">
                       {svc[locale].name}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{svc[locale].short}</p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 font-(family-name:--font-display) text-sm font-semibold text-navy-700">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-dim">{svc[locale].short}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-(family-name:--font-display) text-sm font-semibold text-brand-300">
                       {locale === "en" ? "Learn more" : "En savoir plus"}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </span>

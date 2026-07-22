@@ -1,0 +1,72 @@
+# Maxventures Ltd
+
+> Maxventures is a Kigali-based technology and general trading company — one accountable partner for managed IT, cybersecurity, cloud & backup, network infrastructure, CCTV & smart security, audio-visual, HVAC & server-room cooling, MEP works, power & UPS, equipment supply, leasing and general trading across Rwanda. Built for institutions that cannot afford downtime.
+
+Key facts:
+- Legal name: Maxventures Ltd (TIN 121194296), founded 2023
+- Location: KN 83 St, Nyarugenge, Kigali, Rwanda
+- Contact: info@maxventures.rw · sales@maxventures.rw · +250 788 320 597 / +250 788 332 442
+- Markets: government institutions, enterprises, SMEs, development organisations, schools & campuses, retail customers — Rwanda and East Africa
+- Delivery model: Assess → Design → Source → Implement → Secure → Support (single SLA)
+- Vendor ecosystem: Cisco, Fortinet, HP/HPE, Sophos, Veeam, Lenovo, Microsoft, VMware, Kaspersky, Ubiquiti, Juniper, Samsung
+- Commercial models: direct purchase, managed services, equipment leasing (Opex), phased rollout, tender-ready institutional supply
+- Online shop: https://shop.maxventures.rw
+- Languages: English (/en) and French (/fr)
+
+## Services
+
+- [Managed IT & End-User Support](https://www.maxventures.rw/en/services/managed-it-support): 24/7 helpdesk, device management, patching, SLA support
+- [Cybersecurity Solutions](https://www.maxventures.rw/en/services/cybersecurity): firewalls, endpoint protection, audits, monitoring, incident support
+- [Cloud, Backup & Disaster Recovery](https://www.maxventures.rw/en/services/cloud-backup-dr): cloud migration, Veeam backup, tested DR
+- [Network & Infrastructure](https://www.maxventures.rw/en/services/network-infrastructure): LAN/WAN, Wi-Fi, structured cabling, server rooms
+- [Web, Apps & Automation](https://www.maxventures.rw/en/services/web-apps-automation): portals, dashboards, Odoo workflows, AI assistants
+- [CCTV & Smart Security](https://www.maxventures.rw/en/services/cctv-smart-security): CCTV design, installation, maintenance, leasing
+- [Audio-Visual Systems](https://www.maxventures.rw/en/services/audio-visual): boardrooms, conferencing, video walls, signage
+- [HVAC & Server-Room Cooling](https://www.maxventures.rw/en/services/hvac-cooling): AC supply, installation, precision cooling, maintenance
+- [MEP Systems](https://www.maxventures.rw/en/services/mep-systems): mechanical, electrical, plumbing, low-voltage coordination
+- [Power & UPS](https://www.maxventures.rw/en/services/power-ups): UPS sizing, supply, batteries, continuity planning
+- [Access Control & Smart Facility](https://www.maxventures.rw/en/services/access-control): access control, sensors, environmental monitoring
+- [Institutional Supply & Tenders](https://www.maxventures.rw/en/services/institutional-supply): tender-ready sourcing, quotations, import coordination
+- [Equipment Leasing](https://www.maxventures.rw/en/services/equipment-leasing): CCTV/IT/AV leasing with maintenance included
+- [Hardware, Software & Retail](https://www.maxventures.rw/en/services/retail-hardware): laptops, printers, UPS, licensing — shop.maxventures.rw
+- [General Trading & Procurement](https://www.maxventures.rw/en/services/general-trading): sourcing, imports, specialised procurement
+
+## Company
+
+- [About Maxventures](https://www.maxventures.rw/en/about): identity, vision, mission, direction
+- [Delivery model](https://www.maxventures.rw/en/delivery-model): the six-stage accountable delivery path
+- [Sectors & references](https://www.maxventures.rw/en/sectors): who we serve; reference letters for tenders
+- [Technology ecosystem](https://www.maxventures.rw/en/vendors): vendor-aligned delivery approach
+- [Contact / request a quotation](https://www.maxventures.rw/en/contact)
+
+## Insights
+
+- [How much does CCTV installation cost in Kigali?](https://www.maxventures.rw/en/insights/cctv-installation-cost-kigali)
+- [When did you last restore from backup?](https://www.maxventures.rw/en/insights/test-your-backups)
+- [How to specify an IT tender that gets you what you actually need](https://www.maxventures.rw/en/insights/it-procurement-tenders-rwanda)
+
+## Extended detail
+
+### Delivery model (six stages)
+1. Assess — needs discovery, site survey, current-state review, risk identification.
+2. Design — solution architecture, bill of materials, budget, timeline, implementation scope.
+3. Source — vendor selection, procurement, import coordination, warranty, logistics.
+4. Implement — installation, configuration, testing, documentation, user handover.
+5. Secure — hardening, access control, monitoring, backup, disaster-recovery readiness.
+6. Support — SLA, helpdesk, preventive maintenance, reporting, continuous improvement.
+
+### Positioning
+Maxventures closes the operational gap created by fragmented vendors: instead of buying from one supplier, installing through another and troubleshooting through a third, institutions get one accountable team covering procurement, implementation, security, facilities (HVAC/MEP/power) and lifecycle support under a single SLA. Commercial flexibility includes direct purchase, phased rollout, managed services, equipment leasing (Opex-style monthly payments with maintenance included) and maintenance contracts. Tender-ready quotations, import planning and warranty documentation are standard for public institutions.
+
+### Frequently asked questions
+Q: What services does Maxventures offer in Rwanda?
+A: Managed IT and helpdesk support, cybersecurity, cloud and backup, network infrastructure, CCTV and smart security, audio-visual systems, HVAC and server-room cooling, MEP works, power and UPS, equipment supply and leasing, and general trading — designed, implemented and supported by one accountable team in Kigali.
+
+Q: Who does Maxventures serve?
+A: Government institutions, enterprises, SMEs, development organisations, schools and campuses across Rwanda — plus retail customers through shop.maxventures.rw. Reference letters and case studies are available for tender submissions.
+
+Q: How fast can Maxventures respond to an incident?
+A: Support contracts include 24/7 coverage with SLA-defined response times; on-site intervention in Kigali is measured in hours.
+
+Q: Does Maxventures support flexible payment models?
+A: Yes — direct purchase, phased rollout, managed services contracts, equipment leasing with monthly payments, and maintenance agreements, including tender-ready quotations for public institutions.

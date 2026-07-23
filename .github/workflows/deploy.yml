@@ -36,5 +36,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: deploy
           publish_dir: ./out
-          force_orphan: true
+          # Keep linear history — cPanel pulls with fast-forward only, so the
+          # deploy branch must never be force-rewritten (no force_orphan).
           commit_message: "deploy: ${{ github.event.head_commit.message || 'manual build' }}"

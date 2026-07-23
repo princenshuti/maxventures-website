@@ -57,8 +57,17 @@ export default async function VendorsPage({
             {vendors.map((vendor) => (
               <StaggerItem key={vendor.name} className="h-full">
                 <div className="h-full rounded-xl border border-edge bg-panel p-6 shadow-card">
-                  <p className="font-(family-name:--font-display) text-xl font-semibold text-bright">{vendor.name}</p>
-                  <p className="mt-1.5 text-sm text-dim">{vendor.field[locale]}</p>
+                  <div className="flex h-16 items-center justify-center rounded-lg bg-white px-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/vendors/${vendor.key}.svg`}
+                      alt={`${vendor.name} logo`}
+                      loading="lazy"
+                      className="h-8 w-auto max-w-[150px] object-contain"
+                    />
+                  </div>
+                  <p className="mt-4 font-(family-name:--font-display) text-lg font-semibold text-bright">{vendor.name}</p>
+                  <p className="mt-1 text-sm text-dim">{vendor.field[locale]}</p>
                 </div>
               </StaggerItem>
             ))}

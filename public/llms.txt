@@ -6,6 +6,7 @@ Key facts:
 - Legal name: Maxventures Ltd (TIN 121194296), founded 2023
 - Location: KN 83 St, Nyarugenge, Kigali, Rwanda
 - Contact: info@maxventures.rw · sales@maxventures.rw · +250 788 320 597 / +250 788 332 442
+- Social: Instagram https://www.instagram.com/maxventures_rw/ · Facebook https://www.facebook.com/people/Maxventures/61575590901419/ · LinkedIn https://www.linkedin.com/company/maxventuresltd/ · WhatsApp https://wa.me/250788320597
 - Markets: government institutions, enterprises, SMEs, development organisations, schools & campuses, retail customers — Rwanda and East Africa
 - Delivery model: Assess → Design → Source → Implement → Secure → Support (single SLA)
 - Vendor ecosystem: Cisco, Fortinet, HP/HPE, Sophos, Veeam, Lenovo, Microsoft, VMware, Kaspersky, Ubiquiti, Juniper, Samsung

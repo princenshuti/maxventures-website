@@ -169,7 +169,7 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
                         href={`/${locale}/contact`}
                         className="btn-grad rounded-full px-3.5 py-1 text-xs font-semibold"
                       >
-                        {locale === "en" ? "Request a quotation" : "Demander un devis"}
+                        {locale === "en" ? "Request Free Consultation" : "Consultation gratuite"}
                       </Link>
                     )}
                   </div>

@@ -33,7 +33,7 @@ export function RfqForm({ locale }: { locale: Locale }) {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `RFQ — ${fields.service || "General"} — ${fields.organisation || fields.name}`;
+    const subject = `Free consultation request — ${fields.service || "General"} — ${fields.organisation || fields.name}`;
     window.location.href = `mailto:${company.emails.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText())}`;
   };
 

@@ -15,21 +15,56 @@ export const company = {
   founded: 2023,
   geo: { lat: -1.9497, lng: 30.0587 },
   mapUrl: "https://maps.google.com/?q=KN+83+St,+Nyarugenge,+Kigali,+Rwanda",
+  social: {
+    instagram: "https://www.instagram.com/maxventures_rw/",
+    facebook: "https://www.facebook.com/people/Maxventures/61575590901419/",
+    linkedin: "https://www.linkedin.com/company/maxventuresltd/",
+    whatsapp: "https://wa.me/250788320597",
+  },
 } as const;
 
-export const vendors: { name: string; field: { en: string; fr: string } }[] = [
-  { name: "Cisco", field: { en: "Enterprise networking", fr: "Réseaux d'entreprise" } },
-  { name: "Fortinet", field: { en: "Network security", fr: "Sécurité réseau" } },
-  { name: "HP / HPE", field: { en: "Compute & printing", fr: "Serveurs & impression" } },
-  { name: "Sophos", field: { en: "Firewall & endpoint", fr: "Pare-feu & postes" } },
-  { name: "Veeam", field: { en: "Backup & recovery", fr: "Sauvegarde & reprise" } },
-  { name: "Lenovo", field: { en: "Devices & workstations", fr: "Postes de travail" } },
-  { name: "Microsoft", field: { en: "Cloud & productivity", fr: "Cloud & productivité" } },
-  { name: "VMware", field: { en: "Virtualization", fr: "Virtualisation" } },
-  { name: "Kaspersky", field: { en: "Endpoint protection", fr: "Protection des postes" } },
-  { name: "Ubiquiti", field: { en: "Wi-Fi & surveillance", fr: "Wi-Fi & surveillance" } },
-  { name: "Juniper", field: { en: "Routing & switching", fr: "Routage & commutation" } },
-  { name: "Samsung", field: { en: "Displays & AV", fr: "Écrans & audiovisuel" } },
+export const vendors: { key: string; name: string; field: { en: string; fr: string } }[] = [
+  { key: "cisco", name: "Cisco", field: { en: "Enterprise networking", fr: "Réseaux d'entreprise" } },
+  { key: "fortinet", name: "Fortinet", field: { en: "Network security", fr: "Sécurité réseau" } },
+  { key: "hpe", name: "HP / HPE", field: { en: "Compute & printing", fr: "Serveurs & impression" } },
+  { key: "sophos", name: "Sophos", field: { en: "Firewall & endpoint", fr: "Pare-feu & postes" } },
+  { key: "veeam", name: "Veeam", field: { en: "Backup & recovery", fr: "Sauvegarde & reprise" } },
+  { key: "lenovo", name: "Lenovo", field: { en: "Devices & workstations", fr: "Postes de travail" } },
+  { key: "microsoft", name: "Microsoft", field: { en: "Cloud & productivity", fr: "Cloud & productivité" } },
+  { key: "vmware", name: "VMware", field: { en: "Virtualization", fr: "Virtualisation" } },
+  { key: "kaspersky", name: "Kaspersky", field: { en: "Endpoint protection", fr: "Protection des postes" } },
+  { key: "ubiquiti", name: "Ubiquiti", field: { en: "Wi-Fi & surveillance", fr: "Wi-Fi & surveillance" } },
+  { key: "juniper", name: "Juniper", field: { en: "Routing & switching", fr: "Routage & commutation" } },
+  { key: "samsung", name: "Samsung", field: { en: "Displays & AV", fr: "Écrans & audiovisuel" } },
+];
+
+/** Clients served — shown on the Sectors & references page (logo files may be
+ * dropped in /public/clients/<slug>.svg|png and wired up later). */
+export const clients: string[] = [
+  "Crystal Ventures",
+  "Ruliba Clays",
+  "Green Hills Academy",
+  "RPF–Inkotanyi",
+  "One&Only Nyungwe House",
+  "One&Only Gorilla's Nest",
+  "Giheke Dairy Ltd",
+  "Inyange Industries",
+  "NPD Ltd",
+  "ISCO Technologies",
+  "ISCO Security",
+  "Intare Investment Ltd",
+  "Broadband Systems Corporation",
+  "Real Contractors Ltd",
+  "AUCA — Université Adventiste d'Afrique Centrale",
+  "Ruzizi III Energy",
+  "QT Global Software",
+  "Beth Ammi Christian Fellowship Church",
+  "Construck Ltd",
+  "BK General Insurance",
+  "Lagardère — Flairway Travel Retail",
+  "Government institutions",
+  "Mount Meru Soyco",
+  "Mount Meru Petroleum",
 ];
 
 export const sectors: { en: string; fr: string }[] = [
@@ -159,7 +194,7 @@ export const ui = {
       insights: "Insights",
       about: "About",
       contact: "Contact",
-      requestQuote: "Request a quotation",
+      requestQuote: "Request Free Consultation",
       allServices: "All services",
       shop: "Online shop",
     },
@@ -177,7 +212,7 @@ export const ui = {
       eyebrow: "Kigali, Rwanda · Technology & infrastructure partner",
       title: "Built for institutions that cannot afford downtime.",
       lead: "Maxventures designs, supplies, secures and supports the technology and infrastructure Rwanda's organisations run on — IT, cybersecurity, CCTV, audio-visual, HVAC and MEP — under one accountable partner.",
-      ctaPrimary: "Request a quotation",
+      ctaPrimary: "Request Free Consultation",
       ctaSecondary: "Explore services",
       stats: [
         { value: "24/7", label: "Support positioning" },
@@ -227,7 +262,7 @@ export const ui = {
     ctaBand: {
       title: "Let us build your next reliable, secure and future-ready operating environment.",
       lead: "For proposals, tenders, infrastructure projects, cybersecurity engagements, audio-visual, HVAC, MEP supply or lifecycle support contracts — talk to Maxventures.",
-      primary: "Request a quotation",
+      primary: "Request Free Consultation",
       whatsapp: "Chat on WhatsApp",
     },
     servicePage: {
@@ -243,12 +278,13 @@ export const ui = {
       services: "Services",
       contact: "Contact",
       legal: "Privacy Policy",
+      followUs: "Follow us",
       rights: "All rights reserved.",
       tin: "TIN",
     },
     contactPage: {
-      title: "Talk to Maxventures",
-      lead: "For proposals, tenders, quotations or support — reach us by form, phone, WhatsApp or email. We respond within one business day.",
+      title: "Book Your Free Consultation",
+      lead: "Tell us about your project and get a free, no-obligation consultation — by form, phone, WhatsApp or email. We respond within one business day.",
       form: {
         name: "Full name",
         organisation: "Organisation",
@@ -285,7 +321,10 @@ export const ui = {
       title: "Sectors & references",
       lead: "We serve organisations across public, education, manufacturing, finance, retail and enterprise sectors in Rwanda.",
       referencesTitle: "References for tenders",
-      referencesBody: "Reference letters and detailed case studies are available for tender submissions and due-diligence reviews — on request and under NDA where applicable. We publish client names only with written permission.",
+      clientsTitle: "Clients we have worked with",
+      clientsLead: "A selection of the organisations we have served across Rwanda — public, education, hospitality, manufacturing, finance, energy, construction and enterprise.",
+      andMore: "And many more",
+      referencesBody: "Reference letters and detailed case studies are available for tender submissions and due-diligence reviews — on request and under NDA where applicable.",
       requestReferences: "Request references",
     },
     vendorsPage: {
@@ -316,7 +355,7 @@ export const ui = {
       insights: "Actualités",
       about: "À propos",
       contact: "Contact",
-      requestQuote: "Demander un devis",
+      requestQuote: "Consultation gratuite",
       allServices: "Tous les services",
       shop: "Boutique en ligne",
     },
@@ -334,7 +373,7 @@ export const ui = {
       eyebrow: "Kigali, Rwanda · Partenaire technologie & infrastructure",
       title: "Conçu pour les institutions qui ne peuvent pas se permettre d'interruption.",
       lead: "Maxventures conçoit, fournit, sécurise et soutient la technologie et les infrastructures des organisations rwandaises — IT, cybersécurité, vidéosurveillance, audiovisuel, climatisation et MEP — avec un seul partenaire responsable.",
-      ctaPrimary: "Demander un devis",
+      ctaPrimary: "Demander une consultation gratuite",
       ctaSecondary: "Découvrir nos services",
       stats: [
         { value: "24/7", label: "Positionnement support" },
@@ -384,7 +423,7 @@ export const ui = {
     ctaBand: {
       title: "Construisons votre prochain environnement d'exploitation fiable, sécurisé et prêt pour l'avenir.",
       lead: "Propositions, appels d'offres, projets d'infrastructure, missions de cybersécurité, audiovisuel, climatisation, fourniture MEP ou contrats de support — parlez à Maxventures.",
-      primary: "Demander un devis",
+      primary: "Demander une consultation gratuite",
       whatsapp: "Discuter sur WhatsApp",
     },
     servicePage: {
@@ -400,12 +439,13 @@ export const ui = {
       services: "Services",
       contact: "Contact",
       legal: "Politique de confidentialité",
+      followUs: "Suivez-nous",
       rights: "Tous droits réservés.",
       tin: "NIF",
     },
     contactPage: {
-      title: "Parlez à Maxventures",
-      lead: "Propositions, appels d'offres, devis ou support — contactez-nous par formulaire, téléphone, WhatsApp ou e-mail. Nous répondons sous un jour ouvrable.",
+      title: "Réservez votre consultation gratuite",
+      lead: "Parlez-nous de votre projet et obtenez une consultation gratuite et sans engagement — par formulaire, téléphone, WhatsApp ou e-mail. Nous répondons sous un jour ouvrable.",
       form: {
         name: "Nom complet",
         organisation: "Organisation",
@@ -442,7 +482,10 @@ export const ui = {
       title: "Secteurs & références",
       lead: "Nous servons des organisations des secteurs public, éducatif, manufacturier, financier, commercial et privé au Rwanda.",
       referencesTitle: "Références pour appels d'offres",
-      referencesBody: "Lettres de référence et études de cas détaillées disponibles pour les soumissions d'appels d'offres et les vérifications préalables — sur demande et sous NDA le cas échéant. Nous ne publions les noms de clients qu'avec autorisation écrite.",
+      clientsTitle: "Des clients qui nous ont fait confiance",
+      clientsLead: "Une sélection des organisations que nous avons servies au Rwanda — secteurs public, éducatif, hôtelier, manufacturier, financier, énergétique et de la construction.",
+      andMore: "Et bien d'autres",
+      referencesBody: "Lettres de référence et études de cas détaillées disponibles pour les soumissions d'appels d'offres et les vérifications préalables — sur demande et sous NDA le cas échéant.",
       requestReferences: "Demander des références",
     },
     vendorsPage: {

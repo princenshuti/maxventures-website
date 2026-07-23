@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Building2, Factory, GraduationCap, HeartHandshake, Landmark, Store } from "lucide-react";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { sectors, ui } from "@/content/site";
+import { clients, sectors, ui } from "@/content/site";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/Motion";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -72,6 +72,29 @@ export default async function SectorsPage({
               );
             })}
           </StaggerGroup>
+
+          <div className="mt-16">
+            <Reveal>
+              <h2 className="font-(family-name:--font-display) text-3xl font-semibold text-bright">
+                {s.sectorsPage.clientsTitle}
+              </h2>
+              <p className="mt-3 max-w-2xl leading-relaxed text-dim">{s.sectorsPage.clientsLead}</p>
+            </Reveal>
+            <StaggerGroup className="mt-8 flex flex-wrap gap-3" each={0.03}>
+              {clients.map((client) => (
+                <StaggerItem key={client}>
+                  <span className="inline-flex rounded-full border border-edge bg-panel px-4 py-2 text-sm font-medium text-bright shadow-card">
+                    {client}
+                  </span>
+                </StaggerItem>
+              ))}
+              <StaggerItem>
+                <span className="inline-flex rounded-full border border-dashed border-brand-300/60 px-4 py-2 text-sm font-semibold text-brand-300">
+                  {s.sectorsPage.andMore} +
+                </span>
+              </StaggerItem>
+            </StaggerGroup>
+          </div>
 
           <Reveal delay={0.1}>
             <div className="mt-12 rounded-xl border border-edge bg-panel p-8 shadow-card">

@@ -60,7 +60,12 @@ export function organizationJsonLd() {
       addressLocality: "Nyarugenge, Kigali",
       addressCountry: "RW",
     },
-    sameAs: [company.shopUrl],
+    sameAs: [
+      company.shopUrl,
+      company.social.instagram,
+      company.social.facebook,
+      company.social.linkedin,
+    ],
   };
 }
 

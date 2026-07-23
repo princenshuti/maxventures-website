@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Facebook, Instagram, Linkedin, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { company, ui } from "@/content/site";
 import { services } from "@/content/services";
@@ -12,6 +13,13 @@ export function Footer({ locale }: { locale: Locale }) {
   const s = ui[locale];
   const year = new Date().getFullYear();
   const footerServices = services.slice(0, 8);
+
+  const socials = [
+    { name: "Instagram", href: company.social.instagram, Icon: Instagram },
+    { name: "Facebook", href: company.social.facebook, Icon: Facebook },
+    { name: "LinkedIn", href: company.social.linkedin, Icon: Linkedin },
+    { name: "WhatsApp", href: company.social.whatsapp, Icon: MessageCircle },
+  ];
 
   return (
     <footer className="border-t border-white/10 bg-deep text-white/65">
@@ -33,6 +41,23 @@ export function Footer({ locale }: { locale: Locale }) {
               shop.maxventures.rw
             </a>
           </p>
+          <p className="mt-6 font-(family-name:--font-display) text-xs font-semibold tracking-wide text-white uppercase">
+            {s.footer.followUs}
+          </p>
+          <div className="mt-3 flex items-center gap-2.5">
+            {socials.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Maxventures on ${name}`}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-white/70 transition-colors hover:border-[#8fb0ff] hover:text-white"
+              >
+                <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
 
         <nav aria-label={s.footer.company}>
@@ -115,7 +140,7 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {company.legalName} · {s.footer.tin} {company.tin} · {s.footer.rights}
+            © {year} {company.name} · {s.footer.rights}
           </p>
           <Link href={`/${locale}/privacy`} className="transition-colors hover:text-white">
             {s.footer.legal}

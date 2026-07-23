@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { company, ui } from "@/content/site";
@@ -18,12 +18,12 @@ export async function generateMetadata({
     path: "/contact",
     title:
       locale === "en"
-        ? "Contact Maxventures — Request a Quotation"
-        : "Contacter Maxventures — Demander un devis",
+        ? "Contact Maxventures — Free Consultation"
+        : "Contacter Maxventures — Consultation gratuite",
     description:
       locale === "en"
-        ? "Request a quotation for IT, security, CCTV, AV, HVAC or MEP projects in Rwanda. Phone, WhatsApp and email — we respond within one business day."
-        : "Demandez un devis pour vos projets IT, sécurité, CCTV, AV, climatisation ou MEP au Rwanda. Téléphone, WhatsApp et e-mail — réponse sous un jour ouvrable.",
+        ? "Book a free consultation for IT, security, CCTV, AV, HVAC or MEP projects in Rwanda. Phone, WhatsApp and email — we respond within one business day."
+        : "Réservez une consultation gratuite pour vos projets IT, sécurité, CCTV, AV, climatisation ou MEP au Rwanda. Réponse sous un jour ouvrable.",
   });
 }
 
@@ -136,6 +136,24 @@ export default async function ContactPage({
                     </div>
                   </div>
                 </dl>
+                <div className="mt-7 flex items-center gap-2.5 border-t border-edge pt-5">
+                  {[
+                    { name: "Instagram", href: company.social.instagram, Icon: Instagram },
+                    { name: "Facebook", href: company.social.facebook, Icon: Facebook },
+                    { name: "LinkedIn", href: company.social.linkedin, Icon: Linkedin },
+                  ].map(({ name, href, Icon }) => (
+                    <a
+                      key={name}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Maxventures on ${name}`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-edge text-dim transition-colors hover:border-brand-300 hover:text-brand-300"
+                    >
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </Reveal>
           </aside>

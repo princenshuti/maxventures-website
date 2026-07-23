@@ -1,21 +1,24 @@
 import type { Locale } from "@/lib/i18n";
 import { vendors } from "@/content/site";
 
+/** Logo wall chips are always white so the official vendor logos stay legible
+ * in both themes. Files live in /public/vendors/<key>.svg. */
 export function VendorMarquee({ locale }: { locale: Locale }) {
   const row = (ariaHidden: boolean) => (
-    <ul
-      aria-hidden={ariaHidden || undefined}
-      className="flex shrink-0 items-center gap-4 pr-4"
-    >
+    <ul aria-hidden={ariaHidden || undefined} className="flex shrink-0 items-stretch gap-4 pr-4">
       {vendors.map((vendor) => (
         <li
           key={vendor.name}
-          className="flex min-w-44 flex-col items-center rounded-xl border border-edge bg-panel px-6 py-4"
+          className="flex min-w-44 flex-col items-center justify-center rounded-xl border border-edge bg-white px-6 py-4"
         >
-          <span className="font-(family-name:--font-display) font-semibold whitespace-nowrap text-bright">
-            {vendor.name}
-          </span>
-          <span className="mt-0.5 text-xs whitespace-nowrap text-dim">{vendor.field[locale]}</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`/vendors/${vendor.key}.svg`}
+            alt={`${vendor.name} logo`}
+            loading="lazy"
+            className="h-7 w-auto max-w-[130px] object-contain"
+          />
+          <span className="mt-2 text-xs whitespace-nowrap text-slate-500">{vendor.field[locale]}</span>
         </li>
       ))}
     </ul>

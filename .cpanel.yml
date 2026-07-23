@@ -1,0 +1,6 @@
+---
+# cPanel Git Version Control deployment (runs from the `deploy` branch).
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/maxventu/public_html
+    - /bin/cp -R . $DEPLOYPATH

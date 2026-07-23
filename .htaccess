@@ -1,0 +1,53 @@
+# Maxventures — Apache config for the static Next.js export on cPanel.
+# Mirrors the redirects in next.config.ts (keep both in sync).
+
+RewriteEngine On
+
+# ── Canonical host + HTTPS ────────────────────────────────
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^maxventures\.rw$ [NC]
+RewriteRule ^(.*)$ https://www.maxventures.rw/$1 [R=301,L]
+
+# ── Root → default locale ─────────────────────────────────
+RewriteRule ^$ /en [R=302,L]
+
+# ── Legacy URLs from the old template site (301) ──────────
+RewriteRule ^services/userSupport/?$ /en/services/managed-it-support [R=301,L]
+RewriteRule ^services/cyberSecurity/?$ /en/services/cybersecurity [R=301,L]
+RewriteRule ^services/cloud/?$ /en/services/cloud-backup-dr [R=301,L]
+RewriteRule ^services/consultant/?$ /en/services/managed-it-support [R=301,L]
+RewriteRule ^services/technical/?$ /en/services/managed-it-support [R=301,L]
+RewriteRule ^services/trading/?$ /en/services/general-trading [R=301,L]
+RewriteRule ^blog(/.*)?$ /en/insights [R=301,L]
+RewriteRule ^about/?$ /en/about [R=301,L]
+RewriteRule ^testimonial/?$ /en/sectors [R=301,L]
+RewriteRule ^contact/?$ /en/contact [R=301,L]
+
+# ── Serve extensionless routes from the exported .html ────
+# Works even when a same-named directory exists (Next exports BOTH en.html
+# and an en/ folder): /en and /en/ → en.html, /en/services/x → …/x.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+Options -Indexes
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# ── Caching ───────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 10 minutes"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+</IfModule>
+<IfModule mod_headers.c>
+  # Hashed Next.js assets are immutable
+  <FilesMatch "^.+\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

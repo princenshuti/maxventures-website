@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
+
 import { locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
 import { services } from "@/content/services";

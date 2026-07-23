@@ -1,0 +1,8 @@
+---
+# cPanel Git Version Control deployment (runs from the `deploy` branch).
+# IMPORTANT: replace CPANEL_USERNAME below with your actual cPanel username
+# (the home directory name shown in cPanel File Manager).
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/CPANEL_USERNAME/public_html
+    - /bin/cp -R . $DEPLOYPATH

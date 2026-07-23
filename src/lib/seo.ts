@@ -36,6 +36,7 @@ export function pageMetadata({
       siteName: company.name,
       locale: locale === "en" ? "en_US" : "fr_FR",
       type: "website",
+      images: [{ url: `${SITE_URL}/og/og-${locale}.png`, width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title, description },
   };

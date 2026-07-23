@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { company, ui } from "@/content/site";
 import { services } from "@/content/services";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 export function RfqForm({ locale }: { locale: Locale }) {
   const f = ui[locale].contactPage.form;
+  const [status, setStatus] = useState<Status>("idle");
   const [fields, setFields] = useState({
     name: "",
     organisation: "",
@@ -15,6 +18,7 @@ export function RfqForm({ locale }: { locale: Locale }) {
     phone: "",
     service: "",
     message: "",
+    website: "", // honeypot — humans never see or fill this
   });
 
   const set = (key: keyof typeof fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
@@ -31,10 +35,25 @@ export function RfqForm({ locale }: { locale: Locale }) {
       fields.message,
     ].join("\n");
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `Free consultation request — ${fields.service || "General"} — ${fields.organisation || fields.name}`;
-    window.location.href = `mailto:${company.emails.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText())}`;
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      const r = await fetch("/api/contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const data = await r.json().catch(() => ({ ok: false }));
+      if (r.ok && data.ok) {
+        setStatus("sent");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   const whatsappHref = () =>
@@ -43,6 +62,17 @@ export function RfqForm({ locale }: { locale: Locale }) {
   const inputCls =
     "w-full rounded-lg border border-edge bg-void/70 px-3.5 py-2.5 text-sm text-bright placeholder:text-dim/50 focus:border-brand-400";
   const labelCls = "mb-1.5 block text-sm font-medium text-bright";
+
+  if (status === "sent") {
+    return (
+      <div className="rounded-2xl border border-edge bg-panel p-8 shadow-card sm:p-10" role="status">
+        <CheckCircle2 className="h-10 w-10 text-brand-300" aria-hidden="true" />
+        <p className="mt-4 max-w-[55ch] font-(family-name:--font-display) text-lg font-semibold text-bright">
+          {f.sent}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={onSubmit} className="rounded-2xl border border-edge bg-panel p-6 shadow-card sm:p-8">
@@ -85,15 +115,27 @@ export function RfqForm({ locale }: { locale: Locale }) {
           <textarea id="rfq-message" required rows={5} value={fields.message} onChange={set("message")} className={inputCls} />
           <p className="mt-1.5 text-xs text-dim/80">{f.messageHint}</p>
         </div>
+        {/* Honeypot — visually hidden, tab-skipped */}
+        <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+          <label htmlFor="rfq-website">Website</label>
+          <input id="rfq-website" tabIndex={-1} autoComplete="off" value={fields.website} onChange={set("website")} />
+        </div>
       </div>
+
+      {status === "error" && (
+        <p role="alert" className="mt-5 rounded-lg border border-ember-500/40 bg-ember-500/10 px-4 py-3 text-sm leading-relaxed text-ember-300">
+          {f.error}
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="btn-grad inline-flex cursor-pointer items-center gap-2 rounded-lg px-6 py-3 font-(family-name:--font-display) text-sm font-semibold"
+          disabled={status === "sending"}
+          className="btn-grad inline-flex cursor-pointer items-center gap-2 rounded-lg px-6 py-3 font-(family-name:--font-display) text-sm font-semibold disabled:cursor-wait disabled:opacity-70"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
-          {f.submit}
+          {status === "sending" ? f.sending : f.submit}
         </button>
         <a
           href={whatsappHref()}

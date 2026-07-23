@@ -2,10 +2,19 @@
 
 import { Canvas } from "@react-three/fiber";
 import type { MotionValue } from "framer-motion";
+import type { Locale } from "@/lib/i18n";
 import { tourStops } from "@/content/tour";
 import { BuildingScene, CameraRig } from "./BuildingScene";
 
-export default function BuildingCanvas({ progress }: { progress: MotionValue<number> }) {
+export default function BuildingCanvas({
+  progress,
+  active,
+  locale,
+}: {
+  progress: MotionValue<number>;
+  active: number;
+  locale: Locale;
+}) {
   return (
     <Canvas
       dpr={[1, 1.5]}
@@ -16,7 +25,7 @@ export default function BuildingCanvas({ progress }: { progress: MotionValue<num
       aria-hidden="true"
     >
       <CameraRig progress={progress} />
-      <BuildingScene progress={progress} />
+      <BuildingScene progress={progress} active={active} locale={locale} />
     </Canvas>
   );
 }

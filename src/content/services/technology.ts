@@ -13,6 +13,7 @@ export const technologyServices: Service[] = [
       heroLead: "Your team gets reliable help with hardware, software and network issues — through multiple channels, under a real SLA — so downtime stays low and productivity stays high.",
       bullets: [
         "End-user helpdesk with SLA-defined response times",
+        "24/7 monitoring from our Network Operations Center (NOC)",
         "Device setup, imaging and lifecycle management",
         "Patch and system maintenance schedules",
         "Asset registers and warranty follow-up",
@@ -36,6 +37,7 @@ export const technologyServices: Service[] = [
       heroLead: "Votre équipe obtient une aide fiable pour le matériel, les logiciels et le réseau — via plusieurs canaux, sous un vrai SLA — pour réduire les interruptions et maintenir la productivité.",
       bullets: [
         "Assistance utilisateurs avec délais de réponse définis par SLA",
+        "Surveillance 24/7 depuis notre centre d'opérations réseau (NOC)",
         "Préparation, déploiement et gestion du cycle de vie des postes",
         "Calendriers de correctifs et de maintenance système",
         "Registres d'actifs et suivi des garanties",
@@ -66,6 +68,7 @@ export const technologyServices: Service[] = [
         "Fortinet and Sophos firewall design and management",
         "Endpoint protection with Kaspersky and Sophos",
         "Security audits, hardening and architecture advisory",
+        "Security Operations Center (SOC) monitoring around the clock",
         "Threat monitoring and incident response support",
         "Staff awareness training and policy support",
         "Executive-level security reporting",
@@ -89,6 +92,7 @@ export const technologyServices: Service[] = [
         "Conception et gestion de pare-feu Fortinet et Sophos",
         "Protection des postes avec Kaspersky et Sophos",
         "Audits de sécurité, durcissement et conseil en architecture",
+        "Surveillance continue depuis notre centre d'opérations de sécurité (SOC)",
         "Surveillance des menaces et appui à la réponse aux incidents",
         "Sensibilisation du personnel et appui aux politiques",
         "Rapports de sécurité pour la direction",

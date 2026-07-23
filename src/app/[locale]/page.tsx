@@ -40,14 +40,14 @@ export default async function HomePage({
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="grid-texture relative overflow-hidden bg-void">
+      <section className="grid-texture-deep relative overflow-hidden bg-deep">
         <div aria-hidden="true" className="orb orb-drift -top-40 -right-32 h-[480px] w-[480px] bg-brand-500/25" />
         <div aria-hidden="true" className="orb orb-drift-slow top-1/3 -left-40 h-[420px] w-[420px] bg-grape-500/20" />
         <div aria-hidden="true" className="orb -right-20 -bottom-40 h-80 w-80 bg-ember-500/15" />
         <PixelField />
         <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
           <Reveal y={16}>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-[#fdba74] uppercase">
               {s.hero.eyebrow}
             </p>
           </Reveal>
@@ -191,13 +191,13 @@ export default async function HomePage({
       </section>
 
       {/* ── Delivery model ───────────────────────────────────── */}
-      <section className="grid-texture bg-ink-900">
+      <section className="grid-texture border-y border-edge bg-panel2">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <Reveal>
-            <h2 className="font-(family-name:--font-display) text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="font-(family-name:--font-display) text-3xl font-semibold text-bright sm:text-4xl">
               {s.delivery.title}
             </h2>
-            <p className="mt-4 max-w-2xl leading-relaxed text-white/70">{s.delivery.lead}</p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-dim">{s.delivery.lead}</p>
           </Reveal>
           <div className="mt-12">
             <DeliveryRail dark steps={deliverySteps.map((step) => step[locale])} />
@@ -205,7 +205,7 @@ export default async function HomePage({
           <Reveal delay={0.1}>
             <Link
               href={`/${locale}/delivery-model`}
-              className="mt-12 inline-flex items-center gap-2 font-(family-name:--font-display) font-medium text-ember-300 transition-colors hover:text-white"
+              className="mt-12 inline-flex items-center gap-2 font-(family-name:--font-display) font-medium text-ember-300 transition-colors hover:text-bright"
             >
               {s.delivery.link}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

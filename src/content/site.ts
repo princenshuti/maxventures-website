@@ -78,11 +78,11 @@ export const homeFaq: { en: { q: string; a: string }; fr: { q: string; a: string
   {
     en: {
       q: "What services does Maxventures offer in Rwanda?",
-      a: "We deliver managed IT and helpdesk support, cybersecurity, cloud and backup, network infrastructure, CCTV and smart security, audio-visual systems, HVAC and server-room cooling, MEP works, power and UPS, equipment supply and leasing, and general trading — designed, implemented and supported by one accountable team in Kigali.",
+      a: "We deliver managed IT and helpdesk support, cybersecurity, cloud and backup, network infrastructure, CCTV and smart security, audio-visual systems, HVAC and server-room cooling, MEP works, power and UPS, equipment supply and leasing, and general trading — designed, implemented and supported by one accountable team in Kigali, and monitored 24/7 from our NOC, SOC and BMS operations center.",
     },
     fr: {
       q: "Quels services Maxventures propose-t-il au Rwanda ?",
-      a: "Nous fournissons l'infogérance et l'assistance IT, la cybersécurité, le cloud et la sauvegarde, les infrastructures réseau, la vidéosurveillance et la sécurité intelligente, l'audiovisuel, la climatisation et le refroidissement de salles serveurs, les travaux MEP, l'énergie et les onduleurs, la fourniture et la location d'équipements, ainsi que le négoce général — conçus, déployés et soutenus par une seule équipe responsable à Kigali.",
+      a: "Nous fournissons l'infogérance et l'assistance IT, la cybersécurité, le cloud et la sauvegarde, les infrastructures réseau, la vidéosurveillance et la sécurité intelligente, l'audiovisuel, la climatisation et le refroidissement de salles serveurs, les travaux MEP, l'énergie et les onduleurs, la fourniture et la location d'équipements, ainsi que le négoce général — conçus, déployés et soutenus par une seule équipe responsable à Kigali, et supervisés 24h/24 depuis notre centre d'opérations NOC, SOC et GTB/BMS.",
     },
   },
   {

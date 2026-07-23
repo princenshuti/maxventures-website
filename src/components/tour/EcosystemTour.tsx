@@ -74,19 +74,22 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
   const stop = tourStops[active];
   const showTour = webgl && !reduce;
 
-  const serviceChips = (slugs: string[], highlight = false) =>
+  // onDark = chips rendered over the always-dark 3D viewport (fixed colors);
+  // otherwise they sit on theme-aware surfaces and use theme tokens.
+  const serviceChips = (slugs: string[], opts: { highlight?: boolean; onDark?: boolean } = {}) =>
     slugs.map((slug) => {
       const svc = getService(slug);
       if (!svc) return null;
+      const cls = opts.onDark
+        ? opts.highlight
+          ? "border-[#a78bfa]/60 text-[#c9b8fb] hover:border-[#a78bfa] hover:text-white"
+          : "border-white/20 bg-white/5 text-[#8fb0ff] hover:border-[#8fb0ff] hover:text-white"
+        : "border-edge bg-brand-500/10 text-brand-300 hover:border-brand-300 hover:text-bright";
       return (
         <Link
           key={slug}
           href={`/${locale}/services/${slug}`}
-          className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
-            highlight
-              ? "border-grape-400/50 text-grape-400 hover:border-grape-400 hover:text-bright"
-              : "border-edge bg-white/5 text-brand-300 hover:border-brand-300 hover:text-bright"
-          }`}
+          className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${cls}`}
         >
           {svc[locale].name}
         </Link>
@@ -134,9 +137,9 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
       </div>
 
       {showTour ? (
-        <div ref={sectionRef} className="relative h-[650vh]">
-          <div className="sticky top-0 h-screen overflow-hidden">
-            {ready && <BuildingCanvas progress={scrollYProgress} />}
+        <div ref={sectionRef} className="relative h-[750vh]">
+          <div className="sticky top-0 h-screen overflow-hidden bg-deep">
+            {ready && <BuildingCanvas progress={scrollYProgress} active={active} locale={locale} />}
 
             {/* Stop card */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8">
@@ -149,15 +152,15 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="glass pointer-events-auto max-w-md rounded-2xl border border-edge p-5 shadow-card-lg sm:p-6"
                 >
-                  <p className="font-(family-name:--font-display) text-xs font-semibold tracking-widest text-ember-300 uppercase">
+                  <p className="font-(family-name:--font-display) text-xs font-semibold tracking-widest text-[#fdba74] uppercase">
                     {t.stopLabel} {String(active + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
                   </p>
-                  <h3 className="mt-2 font-(family-name:--font-display) text-xl font-semibold text-bright">
+                  <h3 className="mt-2 font-(family-name:--font-display) text-xl font-semibold text-white">
                     {stop[locale].name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-dim">{stop[locale].desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{stop[locale].desc}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {serviceChips(stop.services, active === N - 1)}
+                    {serviceChips(stop.services, { highlight: active === N - 1, onDark: true })}
                     {active === N - 1 && (
                       <Link
                         href={`/${locale}/contact`}
@@ -186,7 +189,7 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
                   className={`h-2.5 w-2.5 cursor-pointer rounded-full border transition-all duration-200 ${
                     active === i
                       ? "scale-150 border-transparent bg-ember-500"
-                      : "border-edge bg-panel hover:border-brand-300"
+                      : "border-white/25 bg-white/10 hover:border-[#8fb0ff]"
                   }`}
                 />
               ))}
@@ -195,11 +198,11 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
             {/* Scroll hint */}
             <div
               aria-hidden="true"
-              className={`absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 text-xs tracking-wider text-dim uppercase transition-opacity duration-500 sm:flex ${
+              className={`absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 text-xs tracking-wider text-white/60 uppercase transition-opacity duration-500 sm:flex ${
                 started ? "opacity-0" : "opacity-100"
               }`}
             >
-              <ArrowDown className="h-4 w-4 animate-bounce text-ember-300" />
+              <ArrowDown className="h-4 w-4 animate-bounce text-[#fdba74]" />
               {t.hint}
             </div>
           </div>

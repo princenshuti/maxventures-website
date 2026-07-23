@@ -4,13 +4,17 @@ import { company, ui } from "@/content/site";
 import { services } from "@/content/services";
 import { Logo } from "./Logo";
 
+/**
+ * Dark chrome: the footer stays dark in both themes, so colors here are
+ * fixed light-on-dark values rather than theme tokens.
+ */
 export function Footer({ locale }: { locale: Locale }) {
   const s = ui[locale];
   const year = new Date().getFullYear();
   const footerServices = services.slice(0, 8);
 
   return (
-    <footer className="border-t border-edge bg-void text-dim">
+    <footer className="border-t border-white/10 bg-deep text-white/65">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href={`/${locale}`} className="inline-block" aria-label="Maxventures — home">
@@ -24,7 +28,7 @@ export function Footer({ locale }: { locale: Locale }) {
               href={company.shopUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ember-300 underline-offset-4 transition-colors hover:text-bright hover:underline"
+              className="text-[#fdba74] underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               shop.maxventures.rw
             </a>
@@ -32,7 +36,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <nav aria-label={s.footer.company}>
-          <h2 className="font-(family-name:--font-display) text-sm font-semibold tracking-wide text-bright uppercase">
+          <h2 className="font-(family-name:--font-display) text-sm font-semibold tracking-wide text-white uppercase">
             {s.footer.company}
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -45,7 +49,7 @@ export function Footer({ locale }: { locale: Locale }) {
               { href: `/${locale}/contact`, label: s.nav.contact },
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-bright">
+                <Link href={l.href} className="transition-colors hover:text-white">
                   {l.label}
                 </Link>
               </li>
@@ -54,7 +58,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </nav>
 
         <nav aria-label={s.footer.services}>
-          <h2 className="font-(family-name:--font-display) text-sm font-semibold tracking-wide text-bright uppercase">
+          <h2 className="font-(family-name:--font-display) text-sm font-semibold tracking-wide text-white uppercase">
             {s.footer.services}
           </h2>
           <ul className="mt-4 space-y-2.5 text-sm">
@@ -62,7 +66,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <li key={svc.slug}>
                 <Link
                   href={`/${locale}/services/${svc.slug}`}
-                  className="transition-colors hover:text-bright"
+                  className="transition-colors hover:text-white"
                 >
                   {svc[locale].name}
                 </Link>
@@ -71,7 +75,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li>
               <Link
                 href={`/${locale}/services`}
-                className="font-medium text-brand-300 transition-colors hover:text-bright"
+                className="font-medium text-[#8fb0ff] transition-colors hover:text-white"
               >
                 {s.nav.allServices} →
               </Link>
@@ -80,7 +84,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </nav>
 
         <div>
-          <h2 className="font-(family-name:--font-display) text-sm font-semibold tracking-wide text-bright uppercase">
+          <h2 className="font-(family-name:--font-display) text-sm font-semibold tracking-wide text-white uppercase">
             {s.footer.contact}
           </h2>
           <address className="mt-4 space-y-2.5 text-sm not-italic">
@@ -89,18 +93,18 @@ export function Footer({ locale }: { locale: Locale }) {
               {company.phones.map((p, i) => (
                 <span key={p}>
                   {i > 0 && " / "}
-                  <a href={`tel:${p.replace(/\s/g, "")}`} className="transition-colors hover:text-bright">
+                  <a href={`tel:${p.replace(/\s/g, "")}`} className="transition-colors hover:text-white">
                     {p}
                   </a>
                 </span>
               ))}
             </p>
             <p>
-              <a href={`mailto:${company.emails.info}`} className="transition-colors hover:text-bright">
+              <a href={`mailto:${company.emails.info}`} className="transition-colors hover:text-white">
                 {company.emails.info}
               </a>
               <br />
-              <a href={`mailto:${company.emails.sales}`} className="transition-colors hover:text-bright">
+              <a href={`mailto:${company.emails.sales}`} className="transition-colors hover:text-white">
                 {company.emails.sales}
               </a>
             </p>
@@ -108,12 +112,12 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="border-t border-edge">
+      <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {company.legalName} · {s.footer.tin} {company.tin} · {s.footer.rights}
           </p>
-          <Link href={`/${locale}/privacy`} className="transition-colors hover:text-bright">
+          <Link href={`/${locale}/privacy`} className="transition-colors hover:text-white">
             {s.footer.legal}
           </Link>
         </div>

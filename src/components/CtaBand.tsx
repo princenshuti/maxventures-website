@@ -27,7 +27,7 @@ export function CtaBand({ locale }: { locale: Locale }) {
               href={`https://wa.me/${company.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-edge px-6 py-3 font-(family-name:--font-display) font-medium text-bright transition-colors duration-200 hover:border-brand-300 hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-lg border border-edge px-6 py-3 font-(family-name:--font-display) font-medium text-bright transition-colors duration-200 hover:border-brand-300 hover:bg-brand-500/10"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               {s.whatsapp}

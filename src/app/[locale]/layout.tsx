@@ -79,8 +79,11 @@ export default async function LocaleLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang={locale} className={`${lexend.variable} ${sourceSans.variable}`}>
-      <body>
+    <html lang={locale} className={`${lexend.variable} ${sourceSans.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <Script id="mv-theme" strategy="beforeInteractive">
+          {`try{if(localStorage.getItem('mv-theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}`}
+        </Script>
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-panel focus:px-4 focus:py-2 focus:text-white"

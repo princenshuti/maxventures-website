@@ -49,7 +49,7 @@ export default async function ServicePage({
 
   return (
     <>
-      <section className="grid-texture bg-void">
+      <section className="grid-texture-deep bg-deep">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
             <nav aria-label="Breadcrumb" className="text-sm text-white/60">
@@ -78,7 +78,7 @@ export default async function ServicePage({
                 <ServiceIcon name={service.icon} className="h-7 w-7" />
               </span>
               <div>
-                <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
+                <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-[#fdba74] uppercase">
                   {s.engines[service.engine]}
                 </p>
                 <h1 className="mt-2 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">

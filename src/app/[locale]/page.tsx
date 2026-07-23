@@ -10,6 +10,7 @@ import { CountUp, Reveal, StaggerGroup, StaggerItem } from "@/components/Motion"
 import { DeliveryRail } from "@/components/DeliveryRail";
 import { PixelField } from "@/components/PixelField";
 import { VendorMarquee } from "@/components/VendorMarquee";
+import { EcosystemTour } from "@/components/tour/EcosystemTour";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { Faq } from "@/components/Faq";
 import { CtaBand } from "@/components/CtaBand";
@@ -135,6 +136,9 @@ export default async function HomePage({
           </StaggerGroup>
         </div>
       </section>
+
+      {/* ── 3D ecosystem tour ────────────────────────────────── */}
+      <EcosystemTour locale={locale} />
 
       {/* ── Three engines / services ─────────────────────────── */}
       <section className="border-t border-edge bg-panel">

@@ -10,6 +10,9 @@ import type { NextConfig } from "next";
 const isStaticExport = process.env.NEXT_OUTPUT === "export";
 
 const nextConfig: NextConfig = {
+  // OneDrive kept file locks on the default ".next" dir on this machine;
+  // a distinct dist dir sidesteps that entirely.
+  distDir: ".build",
   ...(isStaticExport
     ? { output: "export" as const }
     : {

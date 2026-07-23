@@ -10,9 +10,11 @@ import type { NextConfig } from "next";
 const isStaticExport = process.env.NEXT_OUTPUT === "export";
 
 const nextConfig: NextConfig = {
-  // OneDrive kept file locks on the default ".next" dir on this machine;
-  // a distinct dist dir sidesteps that entirely.
-  distDir: ".build",
+  // OneDrive kept file locks on the default ".next" dir on this machine, so
+  // local server builds use ".build". Export builds (CI) must keep the
+  // default distDir — a custom one redirects the static export away from
+  // the "out" directory the workflow publishes.
+  ...(isStaticExport ? {} : { distDir: ".build" }),
   ...(isStaticExport
     ? { output: "export" as const }
     : {

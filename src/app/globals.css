@@ -51,12 +51,12 @@
 /* ── Light theme ("white mode") — dark chrome stays dark; content flips ── */
 [data-theme="light"] {
   color-scheme: light;
-  --color-void: #f4f6fc;
-  --color-panel: #ffffff;
-  --color-panel2: #e9edf7;
-  --color-edge: #d7deee;
-  --color-bright: #101a30;
-  --color-dim: #4b597b;
+  --color-void: #ffffff;
+  --color-panel: #f7f9fd;
+  --color-panel2: #eef2f9;
+  --color-edge: #e2e7f2;
+  --color-bright: #0d1526;
+  --color-dim: #46536f;
   --color-brand-300: #1f4fc4;
   --color-brand-400: #2453c9;
   --color-grape-400: #6d28d9;
@@ -177,6 +177,12 @@ h1, h2, h3, h4 {
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(44px, -30px, 0); }
+}
+
+/* 3D device label fade-in */
+@keyframes mv-label-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Pixel-dissolve motif from the logo */

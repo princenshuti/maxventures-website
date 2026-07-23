@@ -10,13 +10,17 @@ export default function BuildingCanvas({
   progress,
   active,
   locale,
+  paused = false,
 }: {
   progress: MotionValue<number>;
   active: number;
   locale: Locale;
+  /** Stops the WebGL render loop while the tour is off-screen. */
+  paused?: boolean;
 }) {
   return (
     <Canvas
+      frameloop={paused ? "never" : "always"}
       dpr={[1, 1.5]}
       camera={{ fov: 45, position: tourStops[0].cam, near: 0.1, far: 130 }}
       gl={{ antialias: true, alpha: false }}

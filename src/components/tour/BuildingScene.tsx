@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
+import { Html } from "@react-three/drei/web/Html";
 import type { MotionValue } from "framer-motion";
 import type { Locale } from "@/lib/i18n";
 import { tourStops } from "@/content/tour";
@@ -113,18 +113,20 @@ export function CameraRig({ progress }: { progress: MotionValue<number> }) {
 /* ── Floating device name tags ───────────────────────────── */
 
 export function DeviceLabels({ active, locale }: { active: number; locale: Locale }) {
+  // Only the active stop's labels are mounted — 16 always-on HTML portals
+  // updating per frame was a measurable main-thread cost.
+  const stop = tourStops[active];
+  if (!stop) return null;
   return (
     <>
-      {tourStops.map((stop, i) =>
-        stop.labels.map((label) => (
+      {stop.labels.map((label) => (
           <Html
             key={`${stop.key}-${label.en}`}
             position={label.pos}
             center
             zIndexRange={[30, 10]}
             style={{
-              opacity: active === i ? 1 : 0,
-              transition: "opacity 0.4s ease",
+              animation: "mv-label-in 0.45s ease both",
               pointerEvents: "none",
               whiteSpace: "nowrap",
             }}
@@ -157,8 +159,7 @@ export function DeviceLabels({ active, locale }: { active: number; locale: Local
               {label[locale]}
             </span>
           </Html>
-        ))
-      )}
+      ))}
     </>
   );
 }

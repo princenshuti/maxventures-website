@@ -47,18 +47,19 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
     }
   }, []);
 
-  // Mount the WebGL canvas only once the section approaches the viewport.
+  // Mount the WebGL canvas once the section approaches the viewport, and
+  // keep tracking visibility so the render loop pauses while off-screen.
+  const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setReady(true);
-          io.disconnect();
-        }
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible) setReady(true);
+        setInView(visible);
       },
-      { rootMargin: "900px 0px" }
+      { rootMargin: "400px 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -139,7 +140,9 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
       {showTour ? (
         <div ref={sectionRef} className="relative h-[750vh]">
           <div className="sticky top-0 h-screen overflow-hidden bg-deep">
-            {ready && <BuildingCanvas progress={scrollYProgress} active={active} locale={locale} />}
+            {ready && (
+              <BuildingCanvas progress={scrollYProgress} active={active} locale={locale} paused={!inView} />
+            )}
 
             {/* Stop card */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8">

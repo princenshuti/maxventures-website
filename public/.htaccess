@@ -20,6 +20,7 @@ RewriteRule ^(.*)$ https://www.maxventures.rw/$1 [R=301,L]
 
 # ── Root → default locale ─────────────────────────────────
 RewriteRule ^$ /en [R=302,L]
+RewriteRule ^index\.html$ /en [R=301,L]
 
 # ── Legacy URLs from the old template site (301) ──────────
 RewriteRule ^services/userSupport/?$ /en/services/managed-it-support [R=301,L]
@@ -30,8 +31,11 @@ RewriteRule ^services/technical/?$ /en/services/managed-it-support [R=301,L]
 RewriteRule ^services/trading/?$ /en/services/general-trading [R=301,L]
 RewriteRule ^blog(/.*)?$ /en/insights [R=301,L]
 RewriteRule ^about/?$ /en/about [R=301,L]
-RewriteRule ^testimonial/?$ /en/sectors [R=301,L]
+RewriteRule ^testimonial(/.*)?$ /en/sectors [R=301,L]
 RewriteRule ^contact/?$ /en/contact [R=301,L]
+RewriteRule ^services/?$ /en/services [R=301,L]
+RewriteRule ^partners(/.*)?$ /en/vendors [R=301,L]
+RewriteRule ^(bot|fields|images)(/.*)?$ /en [R=301,L]
 
 # ── Serve extensionless routes from the exported .html ────
 # Works even when a same-named directory exists (Next exports BOTH en.html

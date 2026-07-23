@@ -1,9 +1,23 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Children,
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { useSeen } from "@/lib/useSeen";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * All reveal animations are driven by the paint-independent useSeen hook and
+ * the plain `animate` prop — framer's whileInView / variant propagation proved
+ * unreliable in this app and could leave content stuck invisible.
+ */
 
 export function Reveal({
   children,
@@ -16,19 +30,23 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
+  const [ref, seen] = useSeen<HTMLDivElement>();
   const reduce = useReducedMotion();
   return (
     <motion.div
+      ref={ref}
       className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: EASE }}
+      initial={reduce ? false : { opacity: 0, y }}
+      animate={seen || reduce ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.55, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
+
+const GroupCtx = createContext<boolean | null>(null);
+const DelayCtx = createContext(0);
 
 export function StaggerGroup({
   children,
@@ -39,17 +57,18 @@ export function StaggerGroup({
   className?: string;
   each?: number;
 }) {
-  const reduce = useReducedMotion();
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  const items = Children.toArray(children);
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: each } } }}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <GroupCtx.Provider value={seen}>
+        {items.map((child, i) => (
+          <DelayCtx.Provider key={i} value={i * each}>
+            {child}
+          </DelayCtx.Provider>
+        ))}
+      </GroupCtx.Provider>
+    </div>
   );
 }
 
@@ -60,13 +79,16 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
+  const groupSeen = useContext(GroupCtx);
+  const delay = useContext(DelayCtx);
+  const reduce = useReducedMotion();
+  const show = groupSeen === null ? true : groupSeen;
   return (
     <motion.div
       className={className}
-      variants={{
-        hidden: { opacity: 0, y: 18, scale: 0.985 },
-        show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: EASE } },
-      }}
+      initial={reduce ? false : { opacity: 0, y: 18, scale: 0.985 }}
+      animate={show || reduce ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      transition={{ duration: 0.45, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -74,13 +96,12 @@ export function StaggerItem({
 }
 
 export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [ref, seen] = useSeen<HTMLSpanElement>(40);
   const reduce = useReducedMotion();
   const [val, setVal] = useState(0);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!seen) return;
     if (reduce) {
       setVal(to);
       return;
@@ -95,7 +116,7 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to, reduce]);
+  }, [seen, to, reduce]);
 
   return (
     <span ref={ref}>

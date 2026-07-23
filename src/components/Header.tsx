@@ -60,7 +60,7 @@ export function Header({ locale }: { locale: Locale }) {
   const otherLocale: Locale = locale === "en" ? "fr" : "en";
   const switchedPath = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${otherLocale}`);
 
-  const links = [
+  const links: { href: string; label: string }[] = [
     { href: `/${locale}/delivery-model`, label: s.nav.deliveryModel },
     { href: `/${locale}/sectors`, label: s.nav.sectors },
     { href: `/${locale}/vendors`, label: s.nav.vendors },
@@ -69,7 +69,7 @@ export function Header({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <header className="glass sticky top-0 z-50 border-b border-white/10">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-deep/95 backdrop-blur-md">
       <div ref={navRef} className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         <Link href={`/${locale}`} aria-label="Maxventures — home" className="shrink-0">
           <Logo idSuffix="hdr" />
@@ -91,7 +91,7 @@ export function Header({ locale }: { locale: Locale }) {
               />
             </button>
             {servicesOpen && (
-              <div className="glass absolute left-1/2 mt-3 w-[720px] -translate-x-1/2 rounded-2xl border border-white/10 p-6 shadow-card-lg">
+              <div className="absolute left-1/2 mt-3 w-[720px] -translate-x-1/2 rounded-2xl border border-white/10 bg-[#0a1222] p-6 shadow-card-lg">
                 <div className="grid grid-cols-3 gap-6">
                   {engines.map((engine) => (
                     <div key={engine}>

@@ -38,13 +38,13 @@ export default async function ContactPage({
 
   return (
     <>
-      <section className="grid-texture-deep bg-deep">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
+            <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{s.lead}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.lead}</p>
           </Reveal>
         </div>
       </section>

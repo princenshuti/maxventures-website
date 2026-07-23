@@ -41,16 +41,16 @@ export default async function SectorsPage({
 
   return (
     <>
-      <section className="grid-texture-deep bg-deep">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-[#fdba74] uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.sectors}
             </p>
-            <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
+            <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.sectorsPage.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{s.sectorsPage.lead}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.sectorsPage.lead}</p>
           </Reveal>
         </div>
       </section>

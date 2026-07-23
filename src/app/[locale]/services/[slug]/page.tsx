@@ -49,24 +49,24 @@ export default async function ServicePage({
 
   return (
     <>
-      <section className="grid-texture-deep bg-deep">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <nav aria-label="Breadcrumb" className="text-sm text-white/60">
+            <nav aria-label="Breadcrumb" className="text-sm text-dim">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <Link href={`/${locale}`} className="transition-colors hover:text-white">
+                  <Link href={`/${locale}`} className="transition-colors hover:text-bright">
                     Maxventures
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href={`/${locale}/services`} className="transition-colors hover:text-white">
+                  <Link href={`/${locale}/services`} className="transition-colors hover:text-bright">
                     {s.servicePage.breadcrumbServices}
                   </Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-white/85">
+                <li aria-current="page" className="text-bright">
                   {copy.name}
                 </li>
               </ol>
@@ -74,21 +74,21 @@ export default async function ServicePage({
           </Reveal>
           <Reveal delay={0.08}>
             <div className="mt-8 flex items-start gap-5">
-              <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/10 text-ember-300 sm:flex">
+              <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-ember-300 sm:flex">
                 <ServiceIcon name={service.icon} className="h-7 w-7" />
               </span>
               <div>
-                <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-[#fdba74] uppercase">
+                <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
                   {s.engines[service.engine]}
                 </p>
-                <h1 className="mt-2 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
+                <h1 className="mt-2 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
                   {copy.name}
                 </h1>
               </div>
             </div>
           </Reveal>
           <Reveal delay={0.18}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{copy.heroLead}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{copy.heroLead}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href={`/${locale}/contact`}

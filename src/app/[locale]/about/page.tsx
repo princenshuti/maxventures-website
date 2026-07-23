@@ -48,16 +48,16 @@ export default async function AboutPage({
 
   return (
     <>
-      <section className="grid-texture-deep bg-deep">
+      <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <Reveal>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-[#fdba74] uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.about}
             </p>
-            <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-white sm:text-5xl">
+            <h1 className="mt-3 max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.aboutPage.title}
             </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/75">{intro}</p>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-dim">{intro}</p>
           </Reveal>
         </div>
       </section>

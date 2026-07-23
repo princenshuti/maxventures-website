@@ -5,6 +5,12 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // react-three-fiber JSX uses three.js props (position, args, attach, …)
+    // that the DOM-oriented rule doesn't know.
+    files: ["src/components/tour/**/*.tsx"],
+    rules: { "react/no-unknown-property": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

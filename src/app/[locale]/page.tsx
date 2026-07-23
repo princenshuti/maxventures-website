@@ -40,14 +40,14 @@ export default async function HomePage({
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="grid-texture-deep relative overflow-hidden bg-deep">
+      <section className="grid-texture relative overflow-hidden bg-void">
         <div aria-hidden="true" className="orb orb-drift -top-40 -right-32 h-[480px] w-[480px] bg-brand-500/25" />
         <div aria-hidden="true" className="orb orb-drift-slow top-1/3 -left-40 h-[420px] w-[420px] bg-grape-500/20" />
         <div aria-hidden="true" className="orb -right-20 -bottom-40 h-80 w-80 bg-ember-500/15" />
         <PixelField />
         <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
           <Reveal y={16}>
-            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-[#fdba74] uppercase">
+            <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.hero.eyebrow}
             </p>
           </Reveal>
@@ -57,7 +57,7 @@ export default async function HomePage({
             </h1>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{s.hero.lead}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.hero.lead}</p>
           </Reveal>
           <Reveal delay={0.3}>
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -70,18 +70,18 @@ export default async function HomePage({
               </Link>
               <Link
                 href={`/${locale}/services`}
-                className="inline-flex items-center rounded-lg border border-white/25 px-6 py-3 font-(family-name:--font-display) font-medium text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5"
+                className="inline-flex items-center rounded-lg border border-edge px-6 py-3 font-(family-name:--font-display) font-medium text-bright transition-colors duration-200 hover:border-brand-300 hover:bg-brand-500/10"
               >
                 {s.hero.ctaSecondary}
               </Link>
             </div>
           </Reveal>
           <Reveal delay={0.45}>
-            <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
+            <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-edge pt-8 sm:grid-cols-4">
               {s.hero.stats.map((stat) => (
                 <div key={stat.label}>
-                  <dt className="order-2 text-xs tracking-wide text-white/60 uppercase">{stat.label}</dt>
-                  <dd className="font-(family-name:--font-display) text-3xl font-semibold text-white">
+                  <dt className="order-2 text-xs tracking-wide text-dim uppercase">{stat.label}</dt>
+                  <dd className="font-(family-name:--font-display) text-3xl font-semibold text-bright">
                     {stat.value}
                   </dd>
                 </div>

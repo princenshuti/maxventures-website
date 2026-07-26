@@ -152,7 +152,7 @@ export function Header({ locale }: { locale: Locale }) {
             onClick={toggleTheme}
             aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
             aria-pressed={light}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 text-white/70 transition-colors hover:border-white/50 hover:text-white"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-white/20 text-white/70 transition-colors hover:border-white/50 hover:text-white"
           >
             {light ? <Moon className="h-4 w-4" aria-hidden="true" /> : <Sun className="h-4 w-4" aria-hidden="true" />}
           </button>
@@ -160,7 +160,7 @@ export function Header({ locale }: { locale: Locale }) {
             href={switchedPath}
             hrefLang={otherLocale}
             aria-label={s.langSwitch}
-            className="rounded-md border border-white/20 px-2.5 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:border-white/50 hover:text-white"
+            className="inline-flex h-10 items-center rounded-md border border-white/20 px-3 text-xs font-semibold text-white/70 transition-colors hover:border-white/50 hover:text-white"
           >
             {s.langSwitchShort}
           </Link>

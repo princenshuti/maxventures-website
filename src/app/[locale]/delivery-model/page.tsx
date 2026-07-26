@@ -41,7 +41,7 @@ export default async function DeliveryModelPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
+          <div className="rise">
             <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.deliveryModel}
             </p>
@@ -49,7 +49,7 @@ export default async function DeliveryModelPage({
               {s.deliveryPage.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.deliveryPage.lead}</p>
-          </Reveal>
+          </div>
         </div>
       </section>
 

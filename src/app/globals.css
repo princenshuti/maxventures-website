@@ -108,6 +108,21 @@ h1, h2, h3, h4 {
 
 /* ── Brand utilities ─────────────────────────────────────── */
 
+/* CSS-only entrance for above-the-fold content. The hero must be visible
+   at first paint (LCP) — JS-driven reveals leave the SSR HTML at opacity 0
+   until the bundle hydrates, which on slow mobile costs seconds of LCP. */
+.rise {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-1 { animation-delay: 0.1s; }
+.rise-2 { animation-delay: 0.2s; }
+.rise-3 { animation-delay: 0.3s; }
+.rise-4 { animation-delay: 0.45s; }
+
 /* Gradient text — the logo's blue → violet → orange sweep */
 .text-grad {
   background-image: linear-gradient(92deg, #5b8cff 5%, #a78bfa 48%, #fb923c 95%);

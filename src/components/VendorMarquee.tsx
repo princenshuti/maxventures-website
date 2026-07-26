@@ -16,6 +16,8 @@ export function VendorMarquee({ locale }: { locale: Locale }) {
             src={`/vendors/${vendor.key}.svg`}
             alt={`${vendor.name} logo`}
             loading="lazy"
+            width={130}
+            height={28}
             className="h-7 w-auto max-w-[130px] object-contain"
           />
           <span className="mt-2 text-xs whitespace-nowrap text-slate-500">{vendor.field[locale]}</span>
@@ -25,7 +27,7 @@ export function VendorMarquee({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div className="marquee" role="list" aria-label="Technology vendors">
+    <div className="marquee" role="group" aria-label="Technology vendors">
       <div className="marquee-track">
         {row(false)}
         {row(true)}

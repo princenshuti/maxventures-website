@@ -51,7 +51,7 @@ export default async function ServicePage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
+          <div className="rise">
             <nav aria-label="Breadcrumb" className="text-sm text-dim">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
@@ -71,8 +71,8 @@ export default async function ServicePage({
                 </li>
               </ol>
             </nav>
-          </Reveal>
-          <Reveal delay={0.08}>
+          </div>
+          <div className="rise rise-1">
             <div className="mt-8 flex items-start gap-5">
               <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-ember-300 sm:flex">
                 <ServiceIcon name={service.icon} className="h-7 w-7" />
@@ -86,8 +86,8 @@ export default async function ServicePage({
                 </h1>
               </div>
             </div>
-          </Reveal>
-          <Reveal delay={0.18}>
+          </div>
+          <div className="rise rise-2">
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{copy.heroLead}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -109,7 +109,7 @@ export default async function ServicePage({
                 </a>
               )}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

@@ -6,7 +6,6 @@ import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { SITE_URL, articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { ui } from "@/content/site";
 import { articles, getArticle } from "@/content/insights";
-import { Reveal } from "@/components/Motion";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -91,7 +90,7 @@ export default async function ArticlePage({
     <>
       <article className="bg-void">
         <div className="mx-auto max-w-3xl px-6 py-16">
-          <Reveal>
+          <div className="rise">
             <Link
               href={`/${locale}/insights`}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-300 transition-colors hover:text-bright"
@@ -109,10 +108,10 @@ export default async function ArticlePage({
             <h1 className="mt-3 font-(family-name:--font-display) text-3xl leading-tight font-semibold text-bright sm:text-4xl">
               {copy.title}
             </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className="rise rise-1">
             <div className="mt-6 max-w-[70ch]">{renderBody(copy.body)}</div>
-          </Reveal>
+          </div>
         </div>
       </article>
 

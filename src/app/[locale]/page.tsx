@@ -46,20 +46,20 @@ export default async function HomePage({
         <div aria-hidden="true" className="orb -right-20 -bottom-40 h-80 w-80 bg-ember-500/15" />
         <PixelField />
         <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 sm:pt-28 sm:pb-24">
-          <Reveal y={16}>
+          <div className="rise">
             <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.hero.eyebrow}
             </p>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </div>
+          <div className="rise rise-1">
             <h1 className="text-grad text-grad-anim mt-5 max-w-4xl pb-1 font-(family-name:--font-display) text-4xl leading-[1.12] font-semibold sm:text-5xl lg:text-6xl">
               {s.hero.title}
             </h1>
-          </Reveal>
-          <Reveal delay={0.2}>
+          </div>
+          <div className="rise rise-2">
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.hero.lead}</p>
-          </Reveal>
-          <Reveal delay={0.3}>
+          </div>
+          <div className="rise rise-3">
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href={`/${locale}/contact`}
@@ -75,8 +75,8 @@ export default async function HomePage({
                 {s.hero.ctaSecondary}
               </Link>
             </div>
-          </Reveal>
-          <Reveal delay={0.45}>
+          </div>
+          <div className="rise rise-4">
             <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-edge pt-8 sm:grid-cols-4">
               {s.hero.stats.map((stat) => (
                 <div key={stat.label}>
@@ -87,7 +87,7 @@ export default async function HomePage({
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
         </div>
       </section>
 

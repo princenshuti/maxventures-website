@@ -189,12 +189,17 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
                   onClick={() => scrollToStop(i)}
                   aria-label={`${t.stopLabel} ${i + 1}: ${s[locale].name}`}
                   aria-current={active === i ? "step" : undefined}
-                  className={`h-2.5 w-2.5 cursor-pointer rounded-full border transition-all duration-200 ${
-                    active === i
-                      ? "scale-150 border-transparent bg-ember-500"
-                      : "border-white/25 bg-white/10 hover:border-[#8fb0ff]"
-                  }`}
-                />
+                  className="flex h-6 w-6 cursor-pointer items-center justify-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2.5 w-2.5 rounded-full border transition-all duration-200 ${
+                      active === i
+                        ? "scale-150 border-transparent bg-ember-500"
+                        : "border-white/25 bg-white/10 hover:border-[#8fb0ff]"
+                    }`}
+                  />
+                </button>
               ))}
             </nav>
 

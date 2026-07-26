@@ -39,7 +39,7 @@ export default async function VendorsPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
+          <div className="rise">
             <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.vendors}
             </p>
@@ -47,7 +47,7 @@ export default async function VendorsPage({
               {s.vendorsPage.title}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-dim">{s.vendorsPage.lead}</p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -63,6 +63,8 @@ export default async function VendorsPage({
                       src={`/vendors/${vendor.key}.svg`}
                       alt={`${vendor.name} logo`}
                       loading="lazy"
+                      width={150}
+                      height={32}
                       className="h-8 w-auto max-w-[150px] object-contain"
                     />
                   </div>

@@ -5,7 +5,7 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { ui } from "@/content/site";
 import { articles } from "@/content/insights";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/Motion";
+import { StaggerGroup, StaggerItem } from "@/components/Motion";
 import { CtaBand } from "@/components/CtaBand";
 
 export async function generateMetadata({
@@ -39,12 +39,12 @@ export default async function InsightsPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
+          <div className="rise">
             <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.insightsSection.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.insightsSection.lead}</p>
-          </Reveal>
+          </div>
         </div>
       </section>
 

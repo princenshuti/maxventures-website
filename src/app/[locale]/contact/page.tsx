@@ -40,21 +40,21 @@ export default async function ContactPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Reveal>
+          <div className="rise">
             <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.lead}</p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="bg-void">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-5">
           <div className="lg:col-span-3">
-            <Reveal>
+            <div className="rise rise-1">
               <RfqForm locale={locale} />
-            </Reveal>
+            </div>
           </div>
 
           <aside className="lg:col-span-2">

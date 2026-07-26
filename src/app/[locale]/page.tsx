@@ -6,6 +6,7 @@ import { faqJsonLd } from "@/lib/seo";
 import { homeFaq, sectors, deliverySteps, ui } from "@/content/site";
 import { engines, servicesByEngine } from "@/content/services";
 import { articles } from "@/content/insights";
+import { caseStudies } from "@/content/caseStudies";
 import { CountUp, Reveal, StaggerGroup, StaggerItem } from "@/components/Motion";
 import { DeliveryRail } from "@/components/DeliveryRail";
 import { PixelField } from "@/components/PixelField";
@@ -208,6 +209,48 @@ export default async function HomePage({
               className="mt-12 inline-flex items-center gap-2 font-(family-name:--font-display) font-medium text-ember-300 transition-colors hover:text-bright"
             >
               {s.delivery.link}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── Case studies ─────────────────────────────────────── */}
+      <section className="bg-void">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <Reveal>
+            <h2 className="font-(family-name:--font-display) text-3xl font-semibold text-bright sm:text-4xl">
+              {s.caseStudiesPage.homeTitle}
+            </h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-dim">{s.caseStudiesPage.homeLead}</p>
+          </Reveal>
+          <StaggerGroup className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {caseStudies.map((study) => (
+              <StaggerItem key={study.key} className="h-full">
+                <Link
+                  href={`/${locale}/sectors#case-studies`}
+                  className="group flex h-full flex-col rounded-2xl border border-edge bg-panel p-6 shadow-card transition-colors hover:border-brand-300"
+                >
+                  <p className="text-xs font-medium tracking-wide text-brand-300 uppercase">
+                    {study[locale].sector}
+                  </p>
+                  <h3 className="mt-2 font-(family-name:--font-display) text-lg font-semibold text-bright">
+                    {study.client}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-dim">{study[locale].summary}</p>
+                  <p className="mt-4 text-sm font-semibold text-dim italic">
+                    — {study[locale].quote.author}, {study[locale].quote.role.split(",")[0]}
+                  </p>
+                </Link>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+          <Reveal delay={0.1}>
+            <Link
+              href={`/${locale}/sectors#case-studies`}
+              className="mt-10 inline-flex items-center gap-2 font-(family-name:--font-display) font-semibold text-brand-300 transition-colors hover:text-bright"
+            >
+              {s.caseStudiesPage.homeCta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Reveal>

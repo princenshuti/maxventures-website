@@ -5,6 +5,7 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { clients, sectors, ui } from "@/content/site";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/Motion";
+import { CaseStudyList } from "@/components/CaseStudyList";
 import { CtaBand } from "@/components/CtaBand";
 
 const sectorIcons = [Landmark, Building2, Factory, HeartHandshake, GraduationCap, Store];
@@ -94,6 +95,21 @@ export default async function SectorsPage({
                 </span>
               </StaggerItem>
             </StaggerGroup>
+          </div>
+
+          <div id="case-studies" className="mt-16 scroll-mt-24">
+            <Reveal>
+              <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
+                {s.caseStudiesPage.eyebrow}
+              </p>
+              <h2 className="mt-2 font-(family-name:--font-display) text-3xl font-semibold text-bright">
+                {s.caseStudiesPage.title}
+              </h2>
+              <p className="mt-3 max-w-3xl leading-relaxed text-dim">{s.caseStudiesPage.lead}</p>
+            </Reveal>
+            <div className="mt-8">
+              <CaseStudyList locale={locale} />
+            </div>
           </div>
 
           <Reveal delay={0.1}>

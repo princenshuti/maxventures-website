@@ -197,6 +197,7 @@ export const ui = {
       requestQuote: "Request Free Consultation",
       allServices: "All services",
       shop: "Online shop",
+      caseStudies: "Case studies",
     },
     engines: {
       technology: "Technology",
@@ -320,6 +321,17 @@ export const ui = {
       mission: "To deliver innovative, reliable, and cost-effective solutions and products that enhance business and individual efficiency and security while fostering long-term client success.",
       futureTitle: "Where Maxventures is heading",
     },
+    caseStudiesPage: {
+      eyebrow: "Proven in the field",
+      title: "Case studies & client references",
+      lead: "Real projects, certified complete by the clients themselves. Each engagement below is backed by a formal Certificate of Work Completion — available for tender submissions and due-diligence reviews.",
+      certificateNote: "Backed by a signed Certificate of Work Completion",
+      servicesLabel: "Services delivered",
+      cta: "Discuss a similar project",
+      homeTitle: "Proven in the field",
+      homeLead: "Certified project completions from organisations that cannot afford downtime.",
+      homeCta: "Read the case studies",
+    },
     sectorsPage: {
       title: "Sectors & references",
       lead: "We serve organisations across public, education, manufacturing, finance, retail and enterprise sectors in Rwanda.",
@@ -361,6 +373,7 @@ export const ui = {
       requestQuote: "Consultation gratuite",
       allServices: "Tous les services",
       shop: "Boutique en ligne",
+      caseStudies: "Études de cas",
     },
     engines: {
       technology: "Technologie",
@@ -483,6 +496,17 @@ export const ui = {
       missionTitle: "Notre mission",
       mission: "Fournir des solutions et des produits innovants, fiables et économiques qui renforcent l'efficacité et la sécurité des organisations et des particuliers, tout en favorisant la réussite durable de nos clients.",
       futureTitle: "Où va Maxventures",
+    },
+    caseStudiesPage: {
+      eyebrow: "Éprouvé sur le terrain",
+      title: "Études de cas & références clients",
+      lead: "Des projets réels, certifiés achevés par les clients eux-mêmes. Chaque mission ci-dessous est appuyée par un certificat officiel d'achèvement des travaux — disponible pour les appels d'offres et les revues de due diligence.",
+      certificateNote: "Appuyé par un certificat d'achèvement des travaux signé",
+      servicesLabel: "Services livrés",
+      cta: "Discuter d'un projet similaire",
+      homeTitle: "Éprouvé sur le terrain",
+      homeLead: "Des projets certifiés achevés par des organisations qui ne peuvent pas se permettre d'interruption.",
+      homeCta: "Lire les études de cas",
     },
     sectorsPage: {
       title: "Secteurs & références",

@@ -69,6 +69,7 @@ export function Footer({ locale }: { locale: Locale }) {
               { href: `/${locale}/about`, label: s.nav.about },
               { href: `/${locale}/delivery-model`, label: s.nav.deliveryModel },
               { href: `/${locale}/sectors`, label: s.nav.sectors },
+              { href: `/${locale}/sectors#case-studies`, label: s.nav.caseStudies },
               { href: `/${locale}/vendors`, label: s.nav.vendors },
               { href: `/${locale}/insights`, label: s.nav.insights },
               { href: `/${locale}/contact`, label: s.nav.contact },

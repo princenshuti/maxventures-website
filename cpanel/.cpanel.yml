@@ -3,4 +3,6 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/maxventu/public_html
-    - /bin/cp -R . $DEPLOYPATH
+    # copy site files + needed dotfiles, but never .git (its files in the
+    # webroot are root-squashed and make every deploy report "failed")
+    - /bin/cp -R .htaccess .nojekyll * $DEPLOYPATH

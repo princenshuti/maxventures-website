@@ -357,6 +357,10 @@ export const ui = {
       body: "The page you are looking for does not exist or has moved.",
       cta: "Back to home",
     },
+    chat: {
+      whatsapp: "Chat with us on WhatsApp",
+      whatsappPrefill: "Hello Maxventures, I'm visiting your website and I'd like to ask about...",
+    },
     langSwitch: "Français",
     langSwitchShort: "FR",
   },
@@ -532,6 +536,10 @@ export const ui = {
       title: "Page introuvable",
       body: "La page que vous recherchez n'existe pas ou a été déplacée.",
       cta: "Retour à l'accueil",
+    },
+    chat: {
+      whatsapp: "Discutez avec nous sur WhatsApp",
+      whatsappPrefill: "Bonjour Maxventures, je visite votre site web et j'aimerais me renseigner sur...",
     },
     langSwitch: "English",
     langSwitchShort: "EN",

@@ -8,6 +8,7 @@ import { company, ui } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { ChatWidgets } from "@/components/ChatWidgets";
 import "../globals.css";
 
 const lexend = Lexend({
@@ -101,6 +102,7 @@ export default async function LocaleLayout({
         <Header locale={locale} />
         <main id="content">{children}</main>
         <Footer locale={locale} />
+        <ChatWidgets locale={locale} />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={localBusinessJsonLd()} />
         {gaId && (

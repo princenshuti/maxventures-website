@@ -51,12 +51,12 @@ export default async function HomePage({
               {s.hero.eyebrow}
             </p>
           </div>
-          <div className="rise rise-1">
+          <div className="rise-lcp rise-1">
             <h1 className="text-grad text-grad-anim mt-5 max-w-4xl pb-1 font-(family-name:--font-display) text-4xl leading-[1.12] font-semibold sm:text-5xl lg:text-6xl">
               {s.hero.title}
             </h1>
           </div>
-          <div className="rise rise-2">
+          <div className="rise-lcp rise-2">
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{s.hero.lead}</p>
           </div>
           <div className="rise rise-3">
@@ -76,7 +76,7 @@ export default async function HomePage({
               </Link>
             </div>
           </div>
-          <div className="rise rise-4">
+          <div className="rise-lcp rise-4">
             <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-edge pt-8 sm:grid-cols-4">
               {s.hero.stats.map((stat) => (
                 <div key={stat.label}>

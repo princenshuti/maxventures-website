@@ -43,7 +43,7 @@ export default async function ServicesPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <div className="rise">
+          <div className="rise-lcp">
             <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.servicesSection.title}
             </h1>

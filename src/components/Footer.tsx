@@ -125,11 +125,11 @@ export function Footer({ locale }: { locale: Locale }) {
               ))}
             </p>
             <p>
-              <a href={`mailto:${company.emails.info}`} className="transition-colors hover:text-white">
+              <a href={`mailto:${company.emails.info}`} className="inline-block py-1 transition-colors hover:text-white">
                 {company.emails.info}
               </a>
               <br />
-              <a href={`mailto:${company.emails.sales}`} className="transition-colors hover:text-white">
+              <a href={`mailto:${company.emails.sales}`} className="inline-block py-1 transition-colors hover:text-white">
                 {company.emails.sales}
               </a>
             </p>

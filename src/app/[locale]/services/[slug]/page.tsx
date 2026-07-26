@@ -72,7 +72,7 @@ export default async function ServicePage({
               </ol>
             </nav>
           </div>
-          <div className="rise rise-1">
+          <div className="rise-lcp rise-1">
             <div className="mt-8 flex items-start gap-5">
               <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-ember-300 sm:flex">
                 <ServiceIcon name={service.icon} className="h-7 w-7" />
@@ -87,7 +87,7 @@ export default async function ServicePage({
               </div>
             </div>
           </div>
-          <div className="rise rise-2">
+          <div className="rise-lcp rise-2">
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-dim">{copy.heroLead}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link

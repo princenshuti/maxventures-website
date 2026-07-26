@@ -109,7 +109,7 @@ export default async function ArticlePage({
               {copy.title}
             </h1>
           </div>
-          <div className="rise rise-1">
+          <div className="rise-lcp rise-1">
             <div className="mt-6 max-w-[70ch]">{renderBody(copy.body)}</div>
           </div>
         </div>

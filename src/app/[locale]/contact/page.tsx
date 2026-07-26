@@ -40,7 +40,7 @@ export default async function ContactPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <div className="rise">
+          <div className="rise-lcp">
             <h1 className="max-w-3xl font-(family-name:--font-display) text-4xl font-semibold text-bright sm:text-5xl">
               {s.title}
             </h1>
@@ -52,7 +52,7 @@ export default async function ContactPage({
       <section className="bg-void">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-5">
           <div className="lg:col-span-3">
-            <div className="rise rise-1">
+            <div className="rise-lcp rise-1">
               <RfqForm locale={locale} />
             </div>
           </div>
@@ -116,12 +116,12 @@ export default async function ContactPage({
                       <dt className="text-sm font-semibold text-bright">{s.details.email}</dt>
                       <dd className="mt-1 space-y-0.5 text-sm text-dim">
                         <p>
-                          <a href={`mailto:${company.emails.info}`} className="hover:text-brand-300">
+                          <a href={`mailto:${company.emails.info}`} className="inline-block py-1 hover:text-brand-300">
                             {company.emails.info}
                           </a>
                         </p>
                         <p>
-                          <a href={`mailto:${company.emails.sales}`} className="hover:text-brand-300">
+                          <a href={`mailto:${company.emails.sales}`} className="inline-block py-1 hover:text-brand-300">
                             {company.emails.sales}
                           </a>
                         </p>

@@ -39,7 +39,7 @@ export default async function VendorsPage({
     <>
       <section className="grid-texture bg-void">
         <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <div className="rise">
+          <div className="rise-lcp">
             <p className="font-(family-name:--font-display) text-sm font-medium tracking-wider text-ember-300 uppercase">
               {s.nav.vendors}
             </p>

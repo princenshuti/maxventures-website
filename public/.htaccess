@@ -10,7 +10,7 @@ RewriteEngine On
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://shop.maxventures.rw; style-src 'self' 'unsafe-inline' https://shop.maxventures.rw; img-src 'self' data: https:; font-src 'self' https://shop.maxventures.rw; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://shop.maxventures.rw wss://shop.maxventures.rw; frame-src 'self' https://shop.maxventures.rw; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://shop.maxventures.rw; style-src 'self' 'unsafe-inline' https://shop.maxventures.rw; img-src 'self' data: https:; font-src 'self' https://shop.maxventures.rw; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://shop.maxventures.rw wss://shop.maxventures.rw; frame-src 'self' https://shop.maxventures.rw; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 </IfModule>
 
 # ── Canonical host + HTTPS ────────────────────────────────

@@ -101,11 +101,7 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   const [val, setVal] = useState(0);
 
   useEffect(() => {
-    if (!seen) return;
-    if (reduce) {
-      setVal(to);
-      return;
-    }
+    if (!seen || reduce) return;
     const start = performance.now();
     const dur = 1100;
     let raf = 0;
@@ -120,7 +116,7 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 
   return (
     <span ref={ref}>
-      {val}
+      {seen && reduce ? to : val}
       {suffix}
     </span>
   );

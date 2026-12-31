@@ -101,6 +101,8 @@ jobs:
         shell: bash
         run: |
           npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-before.json" || true
+          npm install --package-lock-only --ignore-scripts --save-exact next@16.5.3
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.5.3
           npm audit fix --package-lock-only --ignore-scripts --json > "$RUNNER_TEMP/audit-fix.json" || true
           npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-after.json" || true
           node --input-type=module <<'NODE'

@@ -11,6 +11,9 @@ on:
       - ".github/workflows/validate-website.yml"
 permissions:
   contents: read
+concurrency:
+  group: website-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -23,6 +26,39 @@ jobs:
           cache: npm
       - run: npm ci
         id: install
+      - name: Verify consent and analytics payloads
+        run: |
+          node --experimental-strip-types --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { corporateMeasurementId, safePageLocation, safeReferrer, trackLead, trackLinkIntent } from './src/lib/analytics.ts';
+          const sent = [];
+          let consent = 'denied';
+          globalThis.window = {
+            location: new URL('https://www.maxventures.rw/en/contact?utm_source=linkedin&utm_medium=organic_social&email=test%40example.com'),
+            localStorage: { getItem: () => consent },
+            gtag: (...args) => sent.push(args)
+          };
+          globalThis.document = { referrer: 'https://example.org/path?email=test%40example.com' };
+          trackLead('en');
+          trackLinkIntent('https://www.linkedin.com/company/example');
+          assert.equal(sent.length, 0, 'Denied visitors must not emit events');
+          consent = 'granted';
+          assert.equal(safePageLocation(), 'https://www.maxventures.rw/en/contact?utm_source=linkedin&utm_medium=organic_social');
+          assert.equal(safeReferrer(), 'https://example.org');
+          trackLead('en');
+          trackLinkIntent('mailto:test@example.com');
+          trackLinkIntent('https://wa.me/250000000000?text=private');
+          trackLinkIntent('https://www.linkedin.com/company/example');
+          assert.deepEqual(sent.map(x => x[1]), ['generate_lead','contact_click','contact_click','social_follow_click']);
+          assert.ok(sent.every(x => x[2].send_to === corporateMeasurementId));
+          assert.ok(!JSON.stringify(sent).includes('test@example.com') && !JSON.stringify(sent).includes('private'));
+          const n = sent.length;
+          window.location = new URL('https://preview.example.org/en/contact');
+          trackLead('en');
+          trackLinkIntent('https://www.linkedin.com/company/example');
+          assert.equal(sent.length, n, 'Preview host must not emit production events');
+          console.log('Consent, production-host isolation and analytics payloads verified.');
+          NODE
       - run: npm run lint
       - run: npm run build
         id: build

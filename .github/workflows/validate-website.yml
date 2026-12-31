@@ -32,7 +32,17 @@ jobs:
         run: |
           node --experimental-strip-types --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
-          import { corporateMeasurementId, safePageLocation, safeReferrer, trackLead, trackLinkIntent } from './src/lib/analytics.ts';
+          import { corporateMeasurementId, initializeGoogleTagQueue, safePageLocation, safeReferrer, trackLead, trackLinkIntent } from './src/lib/analytics.ts';
+          const queueHost = {};
+          initializeGoogleTagQueue(queueHost);
+          queueHost.gtag('config', corporateMeasurementId, { send_page_view: false });
+          queueHost.gtag('event', 'page_view', { send_to: corporateMeasurementId });
+          assert.equal(Object.prototype.toString.call(queueHost.dataLayer[0]), '[object Arguments]');
+          assert.deepEqual(Array.from(queueHost.dataLayer[0]), ['config', corporateMeasurementId, { send_page_view: false }]);
+          assert.deepEqual(Array.from(queueHost.dataLayer[1]), ['event', 'page_view', { send_to: corporateMeasurementId }]);
+          const originalGtag = queueHost.gtag;
+          initializeGoogleTagQueue(queueHost);
+          assert.equal(queueHost.gtag, originalGtag, 'Do not replace an existing Google tag');
           const sent = [];
           let consent = 'denied';
           globalThis.window = {

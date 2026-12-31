@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { analyticsWindow, corporateMeasurementId, isCorporateSite, getAnalyticsPreference, preferenceEvent, safePageLocation, safeReferrer, setAnalyticsPreference, trackLinkIntent } from "@/lib/analytics";
+import { analyticsWindow, corporateMeasurementId, isCorporateSite, initializeGoogleTagQueue, getAnalyticsPreference, preferenceEvent, safePageLocation, safeReferrer, setAnalyticsPreference, trackLinkIntent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n";
 
 const subscribe = (callback: () => void) => {
@@ -36,8 +36,7 @@ export function AnalyticsConsent({ measurementId, locale }: { measurementId: str
     }
     win["ga-disable-" + measurementId] = false;
     if (!win.gtag) {
-      win.dataLayer = win.dataLayer || [];
-      win.gtag = function (...args: unknown[]) { win.dataLayer?.push(args); };
+      win.gtag = initializeGoogleTagQueue(win);
       win.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
       win.gtag("js", new Date());
       const script = document.createElement("script");

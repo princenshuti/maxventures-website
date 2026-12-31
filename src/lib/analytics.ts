@@ -23,6 +23,17 @@ export function setAnalyticsPreference(value: Exclude<AnalyticsPreference, "unse
   window.dispatchEvent(new Event(preferenceEvent));
 }
 export function analyticsWindow() { return window as unknown as AnalyticsWindow; }
+/** Match Google's gtag.js bootstrap: commands are queued as Arguments objects, not arrays. */
+export function initializeGoogleTagQueue(win: AnalyticsWindow): NonNullable<AnalyticsWindow["gtag"]> {
+  if (win.gtag) return win.gtag;
+  win.dataLayer = win.dataLayer || [];
+  // Google recognizes the native arguments object as its command format.
+  win.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params -- gtag.js consumes the arguments object.
+    win.dataLayer?.push(arguments);
+  };
+  return win.gtag;
+}
 export function safePageLocation(): string {
   const current = new URL(window.location.href);
   const safe = new URL(current.pathname, current.origin);

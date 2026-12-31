@@ -2,10 +2,10 @@
 
 ## Corporate analytics activation
 
-- Create a separate Google Analytics 4 property and web stream for https://www.maxventures.rw. Keep the existing ERP/shop property separate.
-- Configure email redaction and sensitive-parameter redaction (text, email, phone, name, message, organisation, organization). Disable enhanced-measurement form interactions, outbound click collection and automatic history-based page views to avoid collecting personal form/WhatsApp URL data and duplicate events. Keep the website-controlled page views and custom events. Use analytics only for consented visitors.
-- Set the corporate web stream measurement ID in the existing build setting NEXT_PUBLIC_GA_ID. Do not substitute the ERP tag, a secret, or a placeholder. Rebuild and verify.
-- Connect the new property to OpenSEO. Mark generate_lead as a key event. Leave contact_click and social_follow_click as engagement indicators, not confirmed leads. Do not assign invented revenue values.
+- A separate corporate Analytics 4 property and web stream have been created for https://www.maxventures.rw. Keep the existing ERP/shop property separate.
+- Email and sensitive-parameter redaction are configured. Enhanced measurement is disabled to avoid automatic form, outbound click and history-based page collection. Keep website-controlled page views and custom events, only for consented visitors.
+- The dedicated public corporate measurement tag is set in src/lib/analytics.ts, restricted to www.maxventures.rw and maxventures.rw. It intentionally does not use any legacy ERP or preview environment measurement ID. Rebuild and verify.
+- The corporate property is connected to OpenSEO, and generate_lead is marked as a key event without a default monetary value. Leave contact_click and social_follow_click as engagement indicators, not confirmed leads. Do not assign invented revenue values.
 - Verify in DebugView: declining analytics makes no Google tag requests; allowing analytics enables page_view; successfully completing an approved test enquiry sends one generate_lead, failed enquiries send none; WhatsApp/email/phone clicks send only contact_click; social-profile clicks send only social_follow_click. Do not send a real sales enquiry during testing without authorization.
 
 ## Social campaign tracking

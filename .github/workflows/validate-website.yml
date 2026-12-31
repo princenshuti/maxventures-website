@@ -89,3 +89,33 @@ jobs:
           }
           console.log('Public guide routes, canonicals and sitemap entries verified.');
           NODE
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Inspect advisory details and compatible fix candidate
+        shell: bash
+        run: |
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-before.json" || true
+          npm audit fix --package-lock-only --ignore-scripts --json > "$RUNNER_TEMP/audit-fix.json" || true
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-after.json" || true
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          for (const phase of ['before','after']) {
+            const audit = JSON.parse(readFileSync(process.env.RUNNER_TEMP + '/audit-' + phase + '.json', 'utf8'));
+            if (!audit.metadata || !audit.vulnerabilities) throw new Error('Audit did not return a valid advisory report');
+            const rows = Object.values(audit.vulnerabilities).map(v => ({
+              name: v.name, severity: v.severity, range: v.range, direct: v.isDirect,
+              via: v.via.map(x => typeof x === 'string' ? x : { title: x.title, url: x.url, range: x.range, severity: x.severity }),
+              fix: v.fixAvailable, nodes: v.nodes
+            }));
+            console.log('MV_AUDIT_' + phase.toUpperCase() + ' ' + JSON.stringify({ counts: audit.metadata.vulnerabilities, rows }));
+          }
+          NODE
+          echo 'MV_FIX_DIFF_BEGIN'
+          git -c color.ui=false diff -- package.json package-lock.json
+          echo 'MV_FIX_DIFF_END'

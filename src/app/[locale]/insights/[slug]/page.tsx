@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
-import { SITE_URL, articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { localizedPageUrl, articleJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { ui } from "@/content/site";
 import { articles, getArticle } from "@/content/insights";
 import { CtaBand } from "@/components/CtaBand";
@@ -111,6 +111,14 @@ export default async function ArticlePage({
           </div>
           <div className="rise-lcp rise-1">
             <div className="mt-6 max-w-[70ch]">{renderBody(copy.body)}</div>
+            {article.relatedService && (
+              <Link
+                href={localizedPageUrl(locale, `/services/${article.relatedService.slug}`)}
+                className="mt-10 inline-flex rounded-lg border border-edge bg-panel px-5 py-3 text-sm font-semibold text-brand-300 transition-colors hover:text-bright focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                {article.relatedService[locale]}
+              </Link>
+            )}
           </div>
         </div>
       </article>
@@ -128,9 +136,9 @@ export default async function ArticlePage({
       />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Maxventures", url: `${SITE_URL}/${locale}` },
-          { name: s.insightsSection.title, url: `${SITE_URL}/${locale}/insights` },
-          { name: copy.title, url: `${SITE_URL}/${locale}/insights/${article.slug}` },
+          { name: "Maxventures", url: localizedPageUrl(locale) },
+          { name: s.insightsSection.title, url: localizedPageUrl(locale, "/insights") },
+          { name: copy.title, url: localizedPageUrl(locale, `/insights/${article.slug}`) },
         ])}
       />
     </>

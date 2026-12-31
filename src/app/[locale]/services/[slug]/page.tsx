@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
-import { SITE_URL, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { localizedPageUrl, breadcrumbJsonLd, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { ui } from "@/content/site";
 import { getService, services, servicesByEngine } from "@/content/services";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/Motion";
@@ -192,9 +192,9 @@ export default async function ServicePage({
       <JsonLd data={faqJsonLd(copy.faq)} />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Maxventures", url: `${SITE_URL}/${locale}` },
-          { name: s.servicePage.breadcrumbServices, url: `${SITE_URL}/${locale}/services` },
-          { name: copy.name, url: `${SITE_URL}/${locale}/services/${service.slug}` },
+          { name: "Maxventures", url: localizedPageUrl(locale) },
+          { name: s.servicePage.breadcrumbServices, url: localizedPageUrl(locale, "/services") },
+          { name: copy.name, url: localizedPageUrl(locale, `/services/${service.slug}`) },
         ])}
       />
     </>

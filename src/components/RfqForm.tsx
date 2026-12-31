@@ -5,6 +5,7 @@ import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { company, ui } from "@/content/site";
 import { services } from "@/content/services";
+import { trackLead } from "@/lib/analytics";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -48,6 +49,7 @@ export function RfqForm({ locale }: { locale: Locale }) {
       const data = await r.json().catch(() => ({ ok: false }));
       if (r.ok && data.ok) {
         setStatus("sent");
+        if (!fields.website) trackLead(locale);
       } else {
         setStatus("error");
       }
@@ -138,7 +140,12 @@ export function RfqForm({ locale }: { locale: Locale }) {
           {status === "sending" ? f.sending : f.submit}
         </button>
         <a
-          href={whatsappHref()}
+          href={`https://wa.me/${company.whatsapp}`}
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            window.open(whatsappHref(), "_blank", "noopener,noreferrer");
+          }}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-lg border border-edge px-6 py-3 font-(family-name:--font-display) text-sm font-medium text-bright transition-colors hover:border-brand-300 hover:bg-white/5"

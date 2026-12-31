@@ -2,12 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/content/site";
 import { engines, servicesByEngine } from "@/content/services";
 import { Logo } from "./Logo";
+
+const subscribeTheme = (callback: () => void) => {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+};
+const getLightTheme = () => document.documentElement.getAttribute("data-theme") === "light";
+const getServerTheme = () => false;
 
 /**
  * The header is deliberate "dark chrome": it stays dark in both themes,
@@ -18,27 +26,24 @@ export function Header({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [light, setLight] = useState(false);
+  const light = useSyncExternalStore(subscribeTheme, getLightTheme, getServerTheme);
+  const [previousPathname, setPreviousPathname] = useState(pathname);
   const navRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    setLight(document.documentElement.getAttribute("data-theme") === "light");
-  }, []);
-
   const toggleTheme = () => {
-    const next = !light;
-    setLight(next);
+    const next = !getLightTheme();
     document.documentElement.setAttribute("data-theme", next ? "light" : "dark");
     try {
       localStorage.setItem("mv-theme", next ? "light" : "dark");
     } catch {}
   };
 
-  // Close menus on navigation
-  useEffect(() => {
+  // Reset menus immediately when the route changes.
+  if (previousPathname !== pathname) {
+    setPreviousPathname(pathname);
     setServicesOpen(false);
     setMobileOpen(false);
-  }, [pathname]);
+  }
 
   // Close the services dropdown on outside click / Escape
   useEffect(() => {

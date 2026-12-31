@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { faqJsonLd } from "@/lib/seo";
-import { homeFaq, sectors, deliverySteps, ui } from "@/content/site";
+import { company, homeFaq, sectors, deliverySteps, ui } from "@/content/site";
 import { engines, servicesByEngine } from "@/content/services";
 import { articles } from "@/content/insights";
 import { caseStudies } from "@/content/caseStudies";
@@ -335,6 +335,32 @@ export default async function HomePage({
               </StaggerItem>
             ))}
           </StaggerGroup>
+          <Reveal delay={0.1}>
+            <div className="mt-10 flex flex-col gap-5 rounded-xl border border-edge bg-void p-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-lg text-sm leading-relaxed text-dim">
+                {locale === "en"
+                  ? "Follow Maxventures for practical technology guidance, service updates and product availability."
+                  : "Suivez Maxventures pour des conseils technologiques, les actualités de nos services et la disponibilité des produits."}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { name: "LinkedIn", href: company.social.linkedin },
+                  { name: "Instagram", href: company.social.instagram },
+                  { name: "Facebook", href: company.social.facebook },
+                ].map(({ name, href }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex rounded-lg border border-edge px-4 py-2.5 text-sm font-semibold text-brand-300 transition-colors hover:border-brand-300 hover:text-bright focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    {name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

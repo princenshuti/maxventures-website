@@ -39,12 +39,18 @@ export function EcosystemTour({ locale }: { locale: Locale }) {
   });
 
   useEffect(() => {
-    try {
-      const c = document.createElement("canvas");
-      setWebgl(!!(c.getContext("webgl2") || c.getContext("webgl")));
-    } catch {
-      setWebgl(false);
-    }
+    // Probe browser GPU support after hydration, without blocking the commit.
+    const frame = requestAnimationFrame(() => {
+      try {
+        const c = document.createElement("canvas");
+        const gl = c.getContext("webgl2") || c.getContext("webgl");
+        setWebgl(!!gl);
+        gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      } catch {
+        setWebgl(false);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Mount the WebGL canvas once the section approaches the viewport, and

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import { analyticsWindow, getAnalyticsPreference, preferenceEvent, safePageLocation, safeReferrer, setAnalyticsPreference, trackLinkIntent } from "@/lib/analytics";
+import { analyticsWindow, corporateMeasurementId, isCorporateSite, getAnalyticsPreference, preferenceEvent, safePageLocation, safeReferrer, setAnalyticsPreference, trackLinkIntent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n";
 
 const subscribe = (callback: () => void) => {
@@ -14,13 +14,16 @@ const subscribe = (callback: () => void) => {
   };
 };
 const serverPreference = () => "unset" as const;
+const subscribeHost = () => () => {};
+const serverHost = () => false;
 
 export function AnalyticsConsent({ measurementId, locale }: { measurementId: string; locale: Locale }) {
   const preference = useSyncExternalStore(subscribe, getAnalyticsPreference, serverPreference);
   const pathname = usePathname();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const lastPage = useRef("");
-  const validId = /^G-[A-Z0-9]+$/i.test(measurementId);
+  const live = useSyncExternalStore(subscribeHost, isCorporateSite, serverHost);
+  const validId = live && measurementId === corporateMeasurementId;
 
   useEffect(() => {
     if (!validId) return;
@@ -37,7 +40,6 @@ export function AnalyticsConsent({ measurementId, locale }: { measurementId: str
       win.gtag = function (...args: unknown[]) { win.dataLayer?.push(args); };
       win.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
       win.gtag("js", new Date());
-      win.gtag("config", measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: safePageLocation(), page_referrer: safeReferrer() });
       const script = document.createElement("script");
       script.async = true;
       script.id = "mv-ga4";
@@ -46,10 +48,15 @@ export function AnalyticsConsent({ measurementId, locale }: { measurementId: str
     } else {
       win.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
     }
+    const configuredKey = "mv-ga4-configured-" + measurementId;
+    if (!win[configuredKey]) {
+      win.gtag("config", measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: safePageLocation(), page_referrer: safeReferrer() });
+      win[configuredKey] = true;
+    }
     const location = safePageLocation();
     if (lastPage.current !== location) {
       win.gtag("set", { page_location: location, page_referrer: safeReferrer() });
-      win.gtag("event", "page_view", { page_location: location, page_title: document.title, page_referrer: safeReferrer() });
+      win.gtag("event", "page_view", { send_to: measurementId, page_location: location, page_title: document.title, page_referrer: safeReferrer() });
       lastPage.current = location;
     }
     const capture = (event: MouseEvent) => {

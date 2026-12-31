@@ -23,7 +23,7 @@ export async function generateMetadata({
 
 const content = {
   en: {
-    updated: "Last updated: 23 July 2026",
+    updated: "Last updated: 31 December 2026",
     sections: [
       {
         h: "Who we are",
@@ -58,13 +58,13 @@ const content = {
       {
         h: "Analytics",
         p: [
-          "If analytics are enabled on this site, they are used in aggregate to understand which pages are useful. No analytics data is used to identify individual visitors.",
+          "When optional Google Analytics is enabled and you allow analytics, we measure page visits, campaign sources, successful quotation requests and contact-link clicks. We do not include names, contact details or the contents of your enquiry in our custom analytics events. You can change your analytics preference using the control at the bottom of the website.",
         ],
       },
     ],
   },
   fr: {
-    updated: "Dernière mise à jour : 23 juillet 2026",
+    updated: "Dernière mise à jour : 31 décembre 2026",
     sections: [
       {
         h: "Qui nous sommes",
@@ -99,7 +99,7 @@ const content = {
       {
         h: "Statistiques",
         p: [
-          "Si des outils d'analyse sont activés sur ce site, ils sont utilisés de manière agrégée pour comprendre quelles pages sont utiles. Aucune donnée analytique n'est utilisée pour identifier des visiteurs individuels.",
+          "Lorsque Google Analytics est activé et que vous autorisez les statistiques facultatives, nous mesurons les visites, les sources des campagnes, les demandes de devis envoyées avec succès et les clics sur les liens de contact. Nos événements statistiques personnalisés ne contiennent ni noms, ni coordonnées, ni contenu de vos demandes. Vous pouvez modifier votre préférence en bas du site.",
         ],
       },
     ],

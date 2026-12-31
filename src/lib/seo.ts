@@ -5,10 +5,10 @@ import type { Service } from "@/content/types";
 
 export const SITE_URL = company.url;
 
-/** Match the slash-terminated public HTML routes served in production. */
+/** Preserve the established indexed URL convention. A redirect migration requires a separate, validated release. */
 export function localizedPageUrl(locale: Locale, path = ""): string {
   const route = path.replace(/^\/+|\/+$/g, "");
-  return `${SITE_URL}/${locale}/${route ? `${route}/` : ""}`;
+  return `${SITE_URL}/${locale}${route ? `/${route}` : ""}`;
 }
 
 /** Build per-page metadata with canonical + hreflang alternates (SEO audit §03). */

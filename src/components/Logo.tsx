@@ -6,7 +6,6 @@
  */
 export function Logo({
   withText = true,
-  idSuffix: _idSuffix = "h",
   className = "",
 }: {
   withText?: boolean;

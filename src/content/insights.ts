@@ -2,6 +2,52 @@ import type { Article } from "./types";
 
 export const articles: Article[] = [
   {
+    "slug": "choosing-cybersecurity-company-rwanda",
+    "date": "2026-12-31",
+    "relatedService": {
+      "slug": "cybersecurity",
+      "en": "Explore cybersecurity services in Rwanda",
+      "fr": "Découvrir nos services de cybersécurité au Rwanda"
+    },
+    "en": {
+      "title": "How to choose a cybersecurity company in Rwanda",
+      "metaTitle": "How to Choose a Cybersecurity Company in Rwanda | Maxventures",
+      "metaDescription": "A practical cybersecurity supplier checklist for Rwandan institutions: risk assessment, endpoint protection, monitoring, response and evidence.",
+      "excerpt": "Compare cybersecurity suppliers on scope, technical expertise, evidence and support—not simply license prices.",
+      "body": "Choosing a cybersecurity partner is a decision about risk, not just software. Start by documenting the systems, offices, users and data that need protection. Compare suppliers against the same written scope so you can assess the quality of each proposal.\n\n## What should institutional cybersecurity cover?\n\n- Security assessment — identify assets, risks and configuration gaps before selecting controls.\n- Endpoint and network protection — specify supported operating systems, management responsibilities and firewall requirements.\n- Monitoring and incident response — clarify which events are reviewed, who receives alerts and how incidents are escalated.\n- Recovery readiness — define backup verification, restoration testing and reporting requirements.\n\n## Questions to ask each provider\n\n- Can they demonstrate relevant project experience and current technical qualifications?\n- Will the proposal separate licensing, implementation, ongoing maintenance and support?\n- Who owns incident escalation? What are the contracted response hours?\n- What documentation, acceptance testing and reporting will you receive?\n- How will they verify that installed controls operate as intended?\n\n## Compare the complete service\n\nAsk for a scope-of-work document, a clear bill of materials and a proposed support agreement. Check vendor authorization independently when a tender requires it. Avoid assuming that a particular product or certification alone establishes effective protection.\n\nMaxventures provides cybersecurity and infrastructure services in Rwanda. Contact the team to discuss your environment, requirements and the scope of a suitable assessment."
+    },
+    "fr": {
+      "title": "Comment choisir une entreprise de cybersécurité au Rwanda",
+      "metaTitle": "Choisir une entreprise de cybersécurité au Rwanda | Maxventures",
+      "metaDescription": "Une grille pratique pour comparer les prestataires de cybersécurité au Rwanda : risques, équipements, supervision, réponse et preuves.",
+      "excerpt": "Comparez le périmètre, les compétences, les preuves et le support, au-delà du prix des licences.",
+      "body": "Choisir un partenaire en cybersécurité relève de la gestion des risques, et pas seulement de l'achat de logiciels. Commencez par inventorier les systèmes, les bureaux, les utilisateurs et les données à protéger. Comparez les prestataires sur un cahier des charges commun.\n\n## Que doivent couvrir les services de cybersécurité ?\n\n- Évaluation de la sécurité — identifier les actifs, les risques et les lacunes de configuration avant de choisir les contrôles.\n- Protection des postes et du réseau — préciser les systèmes pris en charge, les responsabilités de gestion et les exigences de pare-feu.\n- Supervision et réponse aux incidents — définir les événements examinés, les destinataires des alertes et la procédure d'escalade.\n- Reprise d'activité — définir les vérifications des sauvegardes, les tests de restauration et les rapports.\n\n## Questions à poser aux prestataires\n\n- Peuvent-ils démontrer des expériences pertinentes et des qualifications techniques valides ?\n- Le devis sépare-t-il les licences, le déploiement, la maintenance et le support ?\n- Qui gère l'escalade des incidents et quels sont les horaires de réponse contractuels ?\n- Quels documents, tests de réception et rapports seront remis ?\n- Comment vérifier que les contrôles installés fonctionnent comme prévu ?\n\n## Comparer la prestation complète\n\nDemandez un cahier des charges, une nomenclature précise et une proposition de contrat de support. Vérifiez indépendamment les autorisations constructeur lorsqu'un appel d'offres les exige. Un produit ou une certification ne garantit pas à lui seul une protection efficace.\n\nMaxventures fournit des services de cybersécurité et d'infrastructure au Rwanda. Contactez notre équipe pour discuter de votre environnement et définir le périmètre d'une évaluation adaptée."
+    }
+  },
+  {
+    "slug": "managed-it-services-rwanda-buyers-guide",
+    "date": "2026-12-31",
+    "relatedService": {
+      "slug": "managed-it-support",
+      "en": "Explore managed IT and end-user support in Rwanda",
+      "fr": "Découvrir nos services d'infogérance au Rwanda"
+    },
+    "en": {
+      "title": "Managed IT services in Rwanda: what should a support contract include?",
+      "metaTitle": "Managed IT Services in Rwanda: Support Contract Guide | Maxventures",
+      "metaDescription": "Compare IT support contracts in Rwanda using scope, helpdesk, monitoring, device management, escalation and reporting.",
+      "excerpt": "A practical guide to selecting an IT support partner and writing a service-level agreement for your organisation.",
+      "body": "The right managed IT service makes responsibilities clear before a problem occurs. A support contract should describe the environment covered, the services included and the conditions under which assistance is delivered.\n\n## Define the scope before requesting quotes\n\n- Users and devices — count supported users, workstations, servers, printers and network equipment.\n- Locations — list offices, branches, operating hours and remote support needs.\n- Support channels — define how tickets are submitted, prioritised and escalated.\n- Preventive maintenance — specify patching, backups, equipment checks and maintenance windows.\n- Security — clarify endpoint protection, access administration and monitoring responsibilities.\n\n## Set measurable service expectations\n\nAsk suppliers to distinguish response time from resolution time. Specify support hours, severity levels, escalation contacts and how on-site assistance is handled. Require regular reports covering support tickets, recurring faults and maintenance activities.\n\nCompare what is included in the monthly fee against separately charged work, such as hardware replacement, software licenses or major projects. Where systems are business-critical, define continuity requirements and responsibilities in the contract.\n\n## What to prepare for a consultation\n\nGather your asset inventory, network diagram, current support arrangements, recurring incidents and priority business systems. This lets a prospective provider propose a realistic scope rather than a generic support package.\n\nMaxventures delivers managed IT and end-user support for organisations in Rwanda. Discuss your operational requirements with our team to determine a suitable support agreement."
+    },
+    "fr": {
+      "title": "Infogérance au Rwanda : que doit inclure un contrat de support informatique ?",
+      "metaTitle": "Infogérance au Rwanda : guide du contrat de support | Maxventures",
+      "metaDescription": "Comparez les contrats de support informatique au Rwanda : assistance, supervision, gestion des équipements, escalade et rapports.",
+      "excerpt": "Un guide pratique pour choisir un prestataire et définir un contrat de niveau de service adapté à votre organisation.",
+      "body": "Un bon service d'infogérance définit clairement les responsabilités avant qu'un problème ne survienne. Un contrat de support doit décrire l'environnement couvert, les services inclus et les conditions d'intervention.\n\n## Définir le périmètre avant de demander des devis\n\n- Utilisateurs et équipements — recenser les utilisateurs, postes, serveurs, imprimantes et équipements réseau.\n- Sites — répertorier les bureaux, agences, horaires et besoins d'assistance à distance.\n- Canaux d'assistance — définir la soumission, la priorisation et l'escalade des tickets.\n- Maintenance préventive — préciser les mises à jour, sauvegardes, contrôles et fenêtres de maintenance.\n- Sécurité — clarifier les responsabilités de protection des postes, d'administration des accès et de supervision.\n\n## Fixer des attentes mesurables\n\nDemandez aux prestataires de distinguer le délai de prise en charge du délai de résolution. Précisez les horaires de support, les niveaux de gravité, les contacts d'escalade et les modalités d'intervention sur site. Exigez des rapports périodiques sur les tickets, les incidents récurrents et la maintenance.\n\nComparez les prestations incluses dans le forfait mensuel aux travaux facturés séparément, comme le remplacement du matériel, les licences logicielles et les projets importants. Pour les systèmes critiques, définissez les exigences de continuité et les responsabilités contractuelles.\n\n## Préparer un rendez-vous\n\nRassemblez l'inventaire des actifs, le schéma réseau, les contrats existants, les incidents récurrents et les applications prioritaires. Le prestataire pourra alors proposer un périmètre réaliste plutôt qu'un forfait générique.\n\nMaxventures fournit des services d'infogérance et d'assistance aux utilisateurs au Rwanda. Discutez de vos besoins opérationnels avec notre équipe pour définir un contrat adapté."
+    }
+  },
+  {
     slug: "cctv-installation-cost-kigali",
     date: "2026-07-20",
     en: {

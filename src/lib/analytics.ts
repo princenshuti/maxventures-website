@@ -1,4 +1,8 @@
 /** Privacy-conscious, consent-gated events. Never send form values or destination URLs. */
+// A GA4 measurement ID is a public website tag, not an API key.
+export const corporateMeasurementId = "G-6D4MKVQH2B";
+export const isCorporateSite = () => typeof window !== "undefined" &&
+  ["maxventures.rw", "www.maxventures.rw"].includes(window.location.hostname);
 export type AnalyticsPreference = "unset" | "granted" | "denied";
 export const preferenceKey = "mv-analytics-consent-v1";
 export const preferenceEvent = "mv-analytics-preference";
@@ -32,22 +36,22 @@ export function safeReferrer(): string {
   try { return document.referrer ? new URL(document.referrer).origin : ""; } catch { return ""; }
 }
 export function trackLead(locale: "en" | "fr") {
-  if (getAnalyticsPreference() !== "granted") return;
-  analyticsWindow().gtag?.("event", "generate_lead", { form_type: "rfq", language: locale });
+  if (!isCorporateSite() || getAnalyticsPreference() !== "granted") return;
+  analyticsWindow().gtag?.("event", "generate_lead", { send_to: corporateMeasurementId, form_type: "rfq", language: locale });
 }
 export function trackLinkIntent(href: string) {
-  if (getAnalyticsPreference() !== "granted") return;
+  if (!isCorporateSite() || getAnalyticsPreference() !== "granted") return;
   const gtag = analyticsWindow().gtag;
   if (!gtag) return;
-  if (href.startsWith("tel:")) { gtag("event", "contact_click", { contact_method: "phone" }); return; }
-  if (href.startsWith("mailto:")) { gtag("event", "contact_click", { contact_method: "email" }); return; }
+  if (href.startsWith("tel:")) { gtag("event", "contact_click", { send_to: corporateMeasurementId, contact_method: "phone" }); return; }
+  if (href.startsWith("mailto:")) { gtag("event", "contact_click", { send_to: corporateMeasurementId, contact_method: "email" }); return; }
   try {
     const host = new URL(href, window.location.origin).hostname.toLowerCase().replace(/^www\./, "");
     if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(host)) {
-      gtag("event", "contact_click", { contact_method: "whatsapp" });
+      gtag("event", "contact_click", { send_to: corporateMeasurementId, contact_method: "whatsapp" });
       return;
     }
     const platform = ["facebook.com", "instagram.com", "linkedin.com"].find(domain => host === domain || host.endsWith("." + domain));
-    if (platform) gtag("event", "social_follow_click", { social_platform: platform.split(".")[0] });
+    if (platform) gtag("event", "social_follow_click", { send_to: corporateMeasurementId, social_platform: platform.split(".")[0] });
   } catch { /* ignore invalid URLs */ }
 }

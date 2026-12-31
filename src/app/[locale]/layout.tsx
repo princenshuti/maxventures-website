@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ChatWidgets } from "@/components/ChatWidgets";
 import { AnalyticsConsent } from "@/components/AnalyticsConsent";
+import { corporateMeasurementId } from "@/lib/analytics";
 import "../globals.css";
 
 const lexend = Lexend({
@@ -86,7 +87,7 @@ export default async function LocaleLayout({
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const gaId = corporateMeasurementId;
 
   return (
     <html lang={locale} className={`${lexend.variable} ${sourceSans.variable}`} suppressHydrationWarning>

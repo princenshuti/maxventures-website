@@ -5,6 +5,12 @@ import type { Service } from "@/content/types";
 
 export const SITE_URL = company.url;
 
+/** Match the slash-terminated public HTML routes served in production. */
+export function localizedPageUrl(locale: Locale, path = ""): string {
+  const route = path.replace(/^\/+|\/+$/g, "");
+  return `${SITE_URL}/${locale}/${route ? `${route}/` : ""}`;
+}
+
 /** Build per-page metadata with canonical + hreflang alternates (SEO audit §03). */
 export function pageMetadata({
   locale,
@@ -22,17 +28,17 @@ export function pageMetadata({
     title,
     description,
     alternates: {
-      canonical: `${SITE_URL}/${locale}${path}`,
+      canonical: localizedPageUrl(locale, path),
       languages: {
-        en: `${SITE_URL}/en${path}`,
-        fr: `${SITE_URL}/fr${path}`,
-        "x-default": `${SITE_URL}/en${path}`,
+        en: localizedPageUrl("en", path),
+        fr: localizedPageUrl("fr", path),
+        "x-default": localizedPageUrl("en", path),
       },
     },
     openGraph: {
       title,
       description,
-      url: `${SITE_URL}/${locale}${path}`,
+      url: localizedPageUrl(locale, path),
       siteName: company.name,
       locale: locale === "en" ? "en_US" : "fr_FR",
       type: "website",
@@ -107,7 +113,7 @@ export function serviceJsonLd(service: Service, locale: Locale) {
     "@type": "Service",
     name: copy.name,
     description: copy.metaDescription,
-    url: `${SITE_URL}/${locale}/services/${service.slug}`,
+    url: localizedPageUrl(locale, `/services/${service.slug}`),
     provider: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "Rwanda" },
   };
@@ -158,7 +164,7 @@ export function articleJsonLd({
     description,
     datePublished: date,
     inLanguage: locale,
-    mainEntityOfPage: `${SITE_URL}/${locale}/insights/${slug}`,
+    mainEntityOfPage: localizedPageUrl(locale, `/insights/${slug}`),
     author: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };

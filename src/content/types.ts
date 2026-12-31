@@ -33,6 +33,7 @@ export interface ArticleCopy {
 export interface Article {
   slug: string;
   date: string;
+  relatedService?: { slug: string; en: string; fr: string };
   en: ArticleCopy;
   fr: ArticleCopy;
 }

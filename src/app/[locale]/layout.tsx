@@ -9,6 +9,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ChatWidgets } from "@/components/ChatWidgets";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 import "../globals.css";
 
 const lexend = Lexend({
@@ -105,17 +106,7 @@ export default async function LocaleLayout({
         <ChatWidgets locale={locale} />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={localBusinessJsonLd()} />
-        {gaId && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-            <Script id="ga4" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaId}');`}
-            </Script>
-          </>
-        )}
+        {gaId && <AnalyticsConsent measurementId={gaId} locale={locale} />}
       </body>
     </html>
   );

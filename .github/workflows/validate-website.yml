@@ -1,0 +1,51 @@
+name: Validate website changes
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package*.json"
+      - "next.config.*"
+      - ".github/workflows/validate-website.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_OUTPUT: export
+      - name: Verify guides and sitemap export
+        run: |
+          node --input-type=module <<'NODE'
+          import { existsSync, readFileSync } from 'node:fs';
+          for (const locale of ['en','fr']) {
+            for (const path of ['insights/choosing-cybersecurity-company-rwanda','insights/managed-it-services-rwanda-buyers-guide','services/cybersecurity','services/managed-it-support','contact']) {
+              const file = 'out/' + locale + '/' + path + '.html';
+              if (!existsSync(file)) throw new Error('Missing exported page: ' + file);
+              const html = readFileSync(file, 'utf8');
+              const url = 'https://www.maxventures.rw/' + locale + '/' + path;
+              const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/i)?.[1];
+              if (canonical !== url) throw new Error('Unexpected canonical for ' + file + ': ' + canonical);
+            }
+          }
+          const sitemap = readFileSync('out/sitemap.xml', 'utf8');
+          for (const locale of ['en','fr']) {
+            for (const path of ['insights/choosing-cybersecurity-company-rwanda','insights/managed-it-services-rwanda-buyers-guide']) {
+              const url = 'https://www.maxventures.rw/' + locale + '/' + path;
+              if (!sitemap.includes('<loc>' + url + '</loc>')) throw new Error('Missing sitemap URL: ' + url);
+            }
+          }
+          console.log('Public guide routes, canonicals and sitemap entries verified.');
+          NODE

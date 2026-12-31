@@ -3,7 +3,7 @@ import { Lexend, Source_Sans_3 } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
-import { SITE_URL, localBusinessJsonLd, organizationJsonLd } from "@/lib/seo";
+import { SITE_URL, localizedPageUrl, localBusinessJsonLd, organizationJsonLd } from "@/lib/seo";
 import { company, ui } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -47,17 +47,17 @@ export async function generateMetadata({
     title: { default: title, template: `%s | ${company.name}` },
     description,
     alternates: {
-      canonical: `${SITE_URL}/${locale}`,
+      canonical: localizedPageUrl(locale),
       languages: {
-        en: `${SITE_URL}/en`,
-        fr: `${SITE_URL}/fr`,
-        "x-default": `${SITE_URL}/en`,
+        en: localizedPageUrl("en"),
+        fr: localizedPageUrl("fr"),
+        "x-default": localizedPageUrl("en"),
       },
     },
     openGraph: {
       title,
       description,
-      url: `${SITE_URL}/${locale}`,
+      url: localizedPageUrl(locale),
       siteName: company.name,
       locale: locale === "en" ? "en_US" : "fr_FR",
       type: "website",

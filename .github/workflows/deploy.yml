@@ -21,6 +21,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Reject known dependency vulnerabilities
+        run: npm audit --audit-level=low
+
       - name: Build static export
         run: npm run build
         env:

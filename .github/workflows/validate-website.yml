@@ -22,11 +22,15 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+        id: install
       - run: npm run lint
       - run: npm run build
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           NEXT_OUTPUT: export
       - name: Verify guides and sitemap export
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           node --input-type=module <<'NODE'
           import { existsSync, readFileSync } from 'node:fs';
